@@ -1,0 +1,7 @@
+Subset,Field,N,FiniteN,Min,Median,Max,ExpectedLower,ExpectedUpper,ValidFraction,Status
+ordinary,RSRP,296447,296208,-107.0,-81.0,-51.0,-200.0,0.0,1.0,valid; out-of-range rows set missing
+ordinary,SINR,296447,296447,0.0,11.0,25.0,-50.0,100.0,1.0,valid; out-of-range rows set missing
+ordinary,Velocity,296447,296447,0.0,7.3,23.16,-1.0,120.0,1.0,valid; out-of-range rows set missing
+W2S,RSRP,43045,43045,-96.0,3463014.520258455,3463476.2692454434,-200.0,0.0,0.44032988732721573,invalidated: implausible physical range
+W2S,SINR,43045,43045,2.0,328805.56011728034,329087.09388008993,-50.0,100.0,0.44032988732721573,invalidated: implausible physical range
+W2S,Velocity,43045,43045,0.0,11.3,24.0,-1.0,120.0,1.0,valid; out-of-range rows set missing

@@ -1,7 +1,7 @@
 # Code and results for the IEEE TMLCN revision
 
 This folder holds the code and results for every analysis added in the revised manuscript
-*Explanation-Conditioned Conformal Prediction for Communication-Network Delay: Validated Gains and Failure Boundaries*.
+*Explanation-Conditioned Conformal Prediction for Reliable Delay Intervals in Communication Networks*.
 The original experiments (notebook `EC_NCS_EXTRA_pynb.ipynb`, `conformal.py`) are in the repository root.
 
 ## Data
@@ -24,6 +24,11 @@ The data are not redistributed here. Download them from the sources above.
 | `stubs/` | Minimal stand-ins for `shap`, `torch`, and `captum` so the pipeline runs for the random forest without a GPU stack. Not needed if the real packages are installed. |
 | `figures/` | `build_figures.py`, `build_new_figures.py`: redraw all figures of the revised paper from the result files |
 | `results/` | All result files behind the numbers in the paper (CSV/JSON/logs) |
+| `evidence/` | Locked CICV5G and controlled-simulation evidence: reserved run metrics, Holm-corrected paired tests, bootstrap intervals, split and selection audits, latency, integrity record |
+| `tables/` | LaTeX tables generated from the evidence files and included in the manuscript |
+| `results_raw/` | `EC_NCS_ALL_RESULTS.zip`, the complete raw result archive of the locked runs |
+| `figures/paper/` | The figures as they appear in the manuscript; `figures/build_reserved_figure.py` draws the reserved-confirmation figure |
+| `audit/` | `claim_evidence_matrix.csv` (each claim and its evidence), `line_by_line_audit.csv` and `LINE_BY_LINE_AUDIT.md` (manuscript audit against the evidence) |
 
 ## Paths
 
@@ -51,7 +56,7 @@ The scripts were run in one working directory and use absolute paths. Before run
 
 | Paper item | Script(s) | Result file(s) |
 |---|---|---|
-| Reserved CICV5G evaluation (13.2%) | `pipeline/rerun_reserved.py` | `results/rerun_run_metrics.csv` |
+| Reserved CICV5G evaluation (13.2%) | `pipeline/rerun_reserved.py` | `results/rerun_run_metrics.csv`, `evidence/reserved_frequency_run_metrics.csv`, `evidence/reserved_frequency_paired_tests_holm.csv` |
 | Coverage gap by frequency and calibration | `figures/build_new_figures.py` | `results/run_coverage_by_calibration.csv` |
 | Delay-budget admission, paired decisions | `analyses/paired_decisions.py` | `results/paired_decisions.json`, `results/new_analysis_numbers.json` |
 | Admission trade-off and calibration-chosen levels | `analyses/paper_frontier.py` | `results/paper_frontier.json` |
