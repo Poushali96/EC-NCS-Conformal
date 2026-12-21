@@ -1,0 +1,22 @@
+ID,Claim,Evidence,Status
+D1,"WUE/NTNU uses full-file sampling, not leading rows",sampling audit,verified
+D2,WUE/NTNU group overlap is zero,split audit,verified
+D3,WUE/NTNU comparisons do not survive Holm,paired test ledger,verified
+D4,Controlled width and Winkler gains survive Holm,controlled paired tests,verified
+D5,CICV5G ordinary analysis uses unseen complete runs,integrity_and_claims.json,verified
+D6,CICV5G reserved analysis uses 20 complete runs each tested once,reserved_frequency_split_audit.csv,verified
+D7,RF gated EC-NCS improves reserved-run Winkler versus Standard CP,reserved_frequency_paired_tests_holm.csv,verified Holm p=0.001751
+D8,RF reserved width is 15.9% lower than Standard CP,reserved_frequency_run_metrics.csv,verified descriptive
+D9,CQR is strongest absolute CICV5G baseline,reserved_frequency_confidence_intervals.csv,verified descriptive
+D10,W2S radio fields fail physical audit,physical_field_audit.csv,verified and excluded
+T1,Marginal validity for fixed positive scale,Theorem 1,proved under exchangeability
+T2,Oracle residual-quantile characterization,Theorems 2 and 3,proved under stated regularity
+T3,Excess Winkler bound,Theorem 4,proved
+T4,High-probability safe selector,Theorem 5,proved but not identical to 1% empirical gate
+T5,Hierarchical and shift extensions,Theorems 6 through 8,assumption-scoped and not claimed for excluded W2S data
+N1,Locked controlled confirmation completed all expected settings,evidence/controlled_confirmation/integrity.json,verified; 360 unique rows and zero failures
+N2,Marginal coverage can conceal rare-mechanism undercoverage,evidence/controlled_confirmation/all_seed_metrics.csv,verified across three settings
+N3,Current training-only gate has low acceptance,evidence/controlled_confirmation/gate_acceptance_summary.csv,verified; 10 to 40 percent
+N4,No broad paired EC-NCS comparison survives Holm,evidence/controlled_confirmation/paired_tests_holm.csv,verified; 0 of 132
+N5,Explanation-feature CQR improves two prespecified aligned endpoints,evidence/controlled_confirmation/prespecified_primary_tests_holm.csv,verified; Holm p=0.02344 and 0.04297
+N6,Rejected candidate uses exact Standard CP fallback,evidence/controlled_confirmation/all_seed_metrics.csv,verified for every rejected gated seed

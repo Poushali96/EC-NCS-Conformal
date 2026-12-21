@@ -1,12 +1,11 @@
 
 # EC-NCS: Explanation-Conditioned Conformal Prediction
-## Validated Gains and Failure Boundaries in Communication-Network Delay
+## Reliable Delay Intervals in Communication Networks
 
 This repository provides experimental implementations,
 configurations, and supporting results for the manuscript:
 
-**Explanation-Conditioned Conformal Prediction for
-Communication-Network Delay: Validated Gains and Failure Boundaries**
+**Explanation-Conditioned Conformal Prediction for Reliable Delay Intervals in Communication Networks**
 
 The study investigates whether explanations from an
 existing network-delay predictor can improve conformal
@@ -244,11 +243,10 @@ If you use the code or results, please cite the associated manuscript:
 
 @misc{ecncs2026,
   title = {Explanation-Conditioned Conformal Prediction
-           for Communication-Network Delay:
-           Validated Gains and Failure Boundaries},
-  author = {Anonymous},
+           for Reliable Delay Intervals in Communication Networks},
+  author = {Sengupta, Poushali and Maharjan, Sabita and Saad, Walid and Eliassen, Frank},
   year = {2026},
-  note = {Manuscript under anonymous review}
+  note = {Manuscript}
 }
 
 ```

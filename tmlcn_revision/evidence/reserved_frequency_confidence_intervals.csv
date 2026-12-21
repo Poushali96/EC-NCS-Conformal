@@ -1,0 +1,29 @@
+Protocol,Model,Method,Metric,Mean,CI95Lower,CI95Upper,Seeds
+reserved frequency confirmation,MLP,OOF Normalized CP,Coverage,0.8781348354531234,0.8478877576381161,0.9067016117158803,20
+reserved frequency confirmation,MLP,OOF Normalized CP,CoverageError,0.05763713854279867,0.0399072413911592,0.07804095846960636,20
+reserved frequency confirmation,MLP,OOF Normalized CP,MeanWidth,14.137701940837536,11.383528599460096,16.924141985763676,20
+reserved frequency confirmation,MLP,OOF Normalized CP,Winkler,28.361129429014664,23.948149246331194,33.2240289992927,20
+reserved frequency confirmation,MLP,Standard CP,Coverage,0.8432106006175214,0.7481679066645638,0.9282246794796978,20
+reserved frequency confirmation,MLP,Standard CP,CoverageError,0.14062515347814625,0.07958938658413937,0.21467681379586498,20
+reserved frequency confirmation,MLP,Standard CP,MeanWidth,14.217331409454346,11.765391438007354,16.68248461127281,20
+reserved frequency confirmation,MLP,Standard CP,Winkler,33.52997003162875,25.93020186844261,42.328795153205235,20
+reserved frequency confirmation,MLP,Validation-gated EC-NCS,Coverage,0.8469448778785902,0.755342891890305,0.9220977924648508,20
+reserved frequency confirmation,MLP,Validation-gated EC-NCS,CoverageError,0.1349943902881241,0.07983471169764324,0.2088196020831729,20
+reserved frequency confirmation,MLP,Validation-gated EC-NCS,MeanWidth,14.043740066968931,11.706005737310647,16.44180633623854,20
+reserved frequency confirmation,MLP,Validation-gated EC-NCS,Winkler,32.976692668986395,25.76299419563902,40.953833615133604,20
+reserved frequency confirmation,Random Forest,CQR,Coverage,0.8966117088009611,0.8792069302451003,0.9125527478725717,20
+reserved frequency confirmation,Random Forest,CQR,CoverageError,0.03151927258090639,0.02143618573565894,0.04202126216803527,20
+reserved frequency confirmation,Random Forest,CQR,MeanWidth,12.811588884132112,10.860160621811087,15.132822941615704,20
+reserved frequency confirmation,Random Forest,CQR,Winkler,24.294882920520827,20.126752781727284,28.846560974957477,20
+reserved frequency confirmation,Random Forest,OOF Normalized CP,Coverage,0.8619742838941443,0.8303075850678276,0.893045301419347,20
+reserved frequency confirmation,Random Forest,OOF Normalized CP,CoverageError,0.06443734577817002,0.042914052476380665,0.08687535829347266,20
+reserved frequency confirmation,Random Forest,OOF Normalized CP,MeanWidth,16.92966206122608,13.403340537993738,20.98542471342404,20
+reserved frequency confirmation,Random Forest,OOF Normalized CP,Winkler,34.00638678998236,27.302996107284866,40.720030263539584,20
+reserved frequency confirmation,Random Forest,Standard CP,Coverage,0.8455830818337349,0.7543622224476192,0.925226872637847,20
+reserved frequency confirmation,Random Forest,Standard CP,CoverageError,0.13404911738453568,0.07564392454004995,0.20504820966812545,20
+reserved frequency confirmation,Random Forest,Standard CP,MeanWidth,18.58392847167761,14.97030058205514,22.581569882262706,20
+reserved frequency confirmation,Random Forest,Standard CP,Winkler,46.48133842392717,35.31993789808799,59.26804473844703,20
+reserved frequency confirmation,Random Forest,Validation-gated EC-NCS,Coverage,0.8560073433176647,0.7861568258336042,0.9163585692330397,20
+reserved frequency confirmation,Random Forest,Validation-gated EC-NCS,CoverageError,0.10864667384333981,0.06292427605546312,0.16396926439536152,20
+reserved frequency confirmation,Random Forest,Validation-gated EC-NCS,MeanWidth,15.636537526790685,13.373082017784013,17.986550656067507,20
+reserved frequency confirmation,Random Forest,Validation-gated EC-NCS,Winkler,40.333025475152695,30.339330278704246,52.347073635864966,20

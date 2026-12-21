@@ -1,0 +1,72 @@
+{
+  "script_revision": "2026-08-12-cicv5g-r4-unified-gate-schema-audit",
+  "dataset_doi": "10.5281/zenodo.17475688",
+  "source_repository": "https://github.com/zxr805/CICV5G",
+  "rows_loaded": 339492,
+  "ordinary_rows": 189865,
+  "w2s_rows": 43045,
+  "reserved_frequency_rows": 106582,
+  "ordinary_runs": 65,
+  "w2s_runs": 38,
+  "reserved_frequency_runs": 20,
+  "features": [
+    "RSRP",
+    "SINR",
+    "Velocity",
+    "Heading",
+    "FrequencyHz",
+    "NetworkMode",
+    "Scenario",
+    "Cell_ID"
+  ],
+  "target": "measured V2N2V RTT delay",
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55,
+    66,
+    77,
+    88,
+    99,
+    111
+  ],
+  "all_seed_model_runs_complete": true,
+  "group_overlap_max": 0,
+  "development_protocol": "ordinary nested run-disjoint evaluation",
+  "confirmatory_protocol": "five balanced outer folds; every reserved frequency run tested exactly once",
+  "all_confirmation_fold_model_runs_complete": true,
+  "confirmation_group_overlap_max": 0,
+  "validation_gated_method_label": "Validation-gated EC-NCS",
+  "ordinary_gate_activation": {
+    "sum": {
+      "MLP": 5,
+      "Random Forest": 3
+    },
+    "count": {
+      "MLP": 10,
+      "Random Forest": 10
+    }
+  },
+  "physical_signal_primary": "RSRP",
+  "w2s_trace_signal": null,
+  "physical_schema_audit_passed": true,
+  "confirmatory_test_unit": "complete measurement run",
+  "w2s_status": "distribution-shift stress test; no conformal guarantee",
+  "test_labels_used_for_selection": false,
+  "ec_scale_fixed_before_outer_calibration": true,
+  "confirmatory_significant_after_holm": [
+    {
+      "Protocol": "reserved frequency confirmation",
+      "Model": "Random Forest",
+      "Reference": "Standard CP",
+      "Method": "Validation-gated EC-NCS",
+      "Metric": "Winkler",
+      "MeanPairedDifference": -6.1483129488,
+      "WilcoxonP": 0.0004377772,
+      "Seeds": 20,
+      "HolmAdjustedP": 0.0017511088
+    }
+  ]
+}

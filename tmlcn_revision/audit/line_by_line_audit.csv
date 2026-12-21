@@ -1,0 +1,1166 @@
+File,Line,Type,Evidence,Status,Text
+main.tex,1,TeX,template/layout,compiled,\documentclass{ieeetmlcn}
+main.tex,2,TeX,template/layout,compiled,\usepackage{cite}
+main.tex,3,TeX,template/layout,compiled,"\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}"
+main.tex,4,TeX,template/layout,compiled,"\usepackage{graphicx,xcolor,booktabs,array,multirow,adjustbox}"
+main.tex,5,TeX,template/layout,compiled,\usepackage{tikz}
+main.tex,6,TeX,template/layout,compiled,"\usetikzlibrary{arrows.meta,positioning,fit,calc}"
+main.tex,7,TeX,template/layout,compiled,"\usepackage{url,hyperref}"
+main.tex,8,TeX,template/layout,compiled,\hypersetup{hidelinks}
+main.tex,9,TeX,template/layout,compiled,\newtheorem{assumption}{Assumption}
+main.tex,10,TeX,template/layout,compiled,\newtheorem{theorem}{Theorem}
+main.tex,11,TeX,template/layout,compiled,\newtheorem{proposition}{Proposition}
+main.tex,12,TeX,template/layout,compiled,\newtheorem{corollary}{Corollary}
+main.tex,13,TeX,template/layout,compiled,\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+main.tex,14,TeX,template/layout,compiled,"\AtBeginDocument{\definecolor{tmlcncolor}{cmyk}{0.93,0.59,0.15,0.02}\definecolor{NavyBlue}{RGB}{0,86,125}}"
+main.tex,15,TeX,template/layout,compiled,\def\OJlogo{\vspace{-4pt}\includegraphics[height=18pt]{new_logo}}
+main.tex,16,TeX,template/layout,compiled,\def\seclogo{\vspace{10pt}\includegraphics[height=18pt]{new_logo}}
+main.tex,17,TeX,template/layout,compiled,\def\authorrefmark#1{\ensuremath{^{\textbf{#1}}}}
+main.tex,18,TeX,template/layout,compiled,\input{result_macros}
+main.tex,19,blank,formatting,n/a,
+main.tex,20,TeX,template/layout,compiled,\begin{document}
+main.tex,21,TeX,template/layout,compiled,"\receiveddate{XX Month, XXXX}"
+main.tex,22,TeX,template/layout,compiled,"\reviseddate{XX Month, XXXX}"
+main.tex,23,TeX,template/layout,compiled,"\accepteddate{XX Month, XXXX}"
+main.tex,24,TeX,template/layout,compiled,"\publisheddate{XX Month, XXXX}"
+main.tex,25,TeX,template/layout,compiled,"\currentdate{XX Month, XXXX}"
+main.tex,26,TeX,template/layout,compiled,\doiinfo{TMLCN.2026.XXXXXXX}
+main.tex,27,TeX,template/layout,compiled,\markboth{}{Sengupta \textit{et al.}}
+main.tex,28,blank,formatting,n/a,
+main.tex,29,TeX,template/layout,compiled,"\title{Explanation-Conditioned Conformal Prediction for Communication-Network Delay: Theory, Multi-Site Validation, and Real-World Stress Tests}"
+main.tex,30,TeX,template/layout,compiled,"\author{Poushali Sengupta\authorrefmark{1}, Sabita Maharjan\authorrefmark{1}, Frank Eliassen\authorrefmark{1}, Alexey Vinel\authorrefmark{2}, and Yan Zhang\authorrefmark{3}}"
+main.tex,31,TeX,template/layout,compiled,"\affil{Department of Informatics, University of Oslo, Oslo, Norway}"
+main.tex,32,TeX,template/layout,compiled,"\affil{Karlsruhe Institute of Technology, Karlsruhe, Germany}"
+main.tex,33,TeX,template/layout,compiled,"\affil{University of Electronic Science and Technology of China, Chengdu, China}"
+main.tex,34,TeX,template/layout,compiled,\corresp{Corresponding author: Poushali Sengupta (e-mail: poushals@ifi.uio.no).}
+main.tex,35,TeX,template/layout,compiled,"\authornote{This work was supported by dScience, the University of Oslo, the UiO Energy Convergence Environment PriTEM, and the Research Council of Norway through the Transport 2025 project CRISP (Project 302327).}"
+main.tex,36,blank,formatting,n/a,
+main.tex,37,TeX,template/layout,compiled,\begin{abstract}
+main.tex,38,inference claim,Holm-adjusted paired-test CSV,verified,"Machine-learning predictors used in communication networks can have residual errors whose scale changes with radio conditions, mobility, and traffic configuration. Standard split conformal prediction provides distribution-free marginal cove"
+main.tex,39,TeX,template/layout,compiled,\end{abstract}
+main.tex,40,blank,formatting,n/a,
+main.tex,41,TeX,template/layout,compiled,\begin{IEEEkeywords}
+main.tex,42,prose/method,"source code, cited source, or scoped interpretation",reviewed,"5G networks, conformal prediction, explainable artificial intelligence, predictive uncertainty, quality of service, reliable machine learning."
+main.tex,43,TeX,template/layout,compiled,\end{IEEEkeywords}
+main.tex,44,TeX,template/layout,compiled,\maketitle
+main.tex,45,blank,formatting,n/a,
+main.tex,46,TeX,template/layout,compiled,\section{Introduction}
+main.tex,47,TeX,template/layout,compiled,\label{sec:introduction}
+main.tex,48,TeX,template/layout,compiled,"\IEEEPARstart{M}{achine-learning} models increasingly estimate delay, throughput, and service quality from network telemetry. A point estimate alone is insufficient for admission control, path selection, or risk-aware scheduling because err"
+main.tex,49,blank,formatting,n/a,
+main.tex,50,prose/method,"source code, cited source, or scoped interpretation",reviewed,"Conformal prediction (CP) converts a fitted predictor into a finite-sample prediction set under exchangeability~\cite{vovk2005,lei2018distribution}. Standard split CP is attractive because it is model agnostic, but its constant residual rad"
+main.tex,51,blank,formatting,n/a,
+main.tex,52,prose/method,"source code, cited source, or scoped interpretation",reviewed,Our premise is deliberately conditional: explanations are useful for uncertainty allocation only when they contain stable information about the conditional residual distribution. EC-NCS summarizes feature attributions into an explanation va
+main.tex,53,blank,formatting,n/a,
+main.tex,54,prose/method,"source code, cited source, or scoped interpretation",reviewed,The empirical analysis is organized into complementary layers. Standard regression benchmarks characterize cross-domain behavior and make the interval geometry directly observable. A controlled heteroscedastic data-generating process isolat
+main.tex,55,blank,formatting,n/a,
+main.tex,56,prose/method,"source code, cited source, or scoped interpretation",reviewed,The contributions are:
+main.tex,57,TeX,template/layout,compiled,\begin{itemize}
+main.tex,58,TeX,template/layout,compiled,\item a scaled-score EC-NCS formulation that learns the explanation scale before final conformal calibration and reverts exactly to Standard CP for a constant scale;
+main.tex,59,TeX,template/layout,compiled,"\item an oracle characterization, a Winkler-efficiency theorem, an excess-risk bound, and clearly scoped extensions for safe selection, run-level inference, and covariate shift;"
+main.tex,60,TeX,template/layout,compiled,"\item a leakage-controlled evaluation using full-file sampling at WUE and NTNU and complete, disjoint CICV5G driving runs;"
+main.tex,61,TeX,template/layout,compiled,"\item controlled positive evidence together with honest real-network negative evidence, multiplicity-corrected paired tests, latency measurements, degradation tests, and explicit claim boundaries."
+main.tex,62,TeX,template/layout,compiled,\end{itemize}
+main.tex,63,blank,formatting,n/a,
+main.tex,64,prose/method,"source code, cited source, or scoped interpretation",reviewed,"Together, these contributions provide a falsifiable account of where explanation conditioning improves uncertainty allocation, where it is neutral, and where fallback to a non-adaptive conformal score is required."
+main.tex,65,blank,formatting,n/a,
+main.tex,66,TeX,template/layout,compiled,\begin{figure*}[t]
+main.tex,67,TeX,template/layout,compiled,\centering
+main.tex,68,TeX,template/layout,compiled,\begin{tikzpicture}[
+main.tex,69,prose/method,"source code, cited source, or scoped interpretation",reviewed,"node distance=7mm and 8mm,"
+main.tex,70,prose/method,"source code, cited source, or scoped interpretation",reviewed,"box/.style={draw,rounded corners,align=center,minimum height=10mm,"
+main.tex,71,prose/method,"source code, cited source, or scoped interpretation",reviewed,"text width=.17\textwidth,fill=blue!5,font=\small},"
+main.tex,72,prose/method,"source code, cited source, or scoped interpretation",reviewed,"data/.style={box,fill=gray!10},"
+main.tex,73,prose/method,"source code, cited source, or scoped interpretation",reviewed,"result/.style={box,fill=green!8},"
+main.tex,74,prose/method,"source code, cited source, or scoped interpretation",reviewed,"warn/.style={box,fill=orange!10},"
+main.tex,75,prose/method,"source code, cited source, or scoped interpretation",reviewed,"arr/.style={-{Latex[length=2.2mm]},thick},"
+main.tex,76,prose/method,"source code, cited source, or scoped interpretation",reviewed,"note/.style={draw,dashed,rounded corners,align=left,font=\footnotesize,"
+main.tex,77,prose/method,"source code, cited source, or scoped interpretation",reviewed,inner sep=4pt}]
+main.tex,78,TeX,template/layout,compiled,"\node[data] (train) {Proper training runs\\fit $\widehat f$, explanations, and $s(\Phi)$};"
+main.tex,79,TeX,template/layout,compiled,"\node[data,right=of train] (cal) {Untouched calibration runs\\calibrate $|Y-\widehat f(X)|/s(\Phi)$};"
+main.tex,80,TeX,template/layout,compiled,"\node[result,right=of cal] (interval) {Unseen-run interval\\$\widehat f(x)\pm\widehat q s\{\Phi(x)\}$};"
+main.tex,81,TeX,template/layout,compiled,"\node[result,below=of cal] (valid) {Guaranteed component\\marginal coverage under exchangeability};"
+main.tex,82,TeX,template/layout,compiled,"\node[warn,below=of interval] (eff) {Empirical component\\efficiency improves only if $\Phi$ predicts residual scale};"
+main.tex,83,TeX,template/layout,compiled,\draw[arr] (train)--(cal);
+main.tex,84,TeX,template/layout,compiled,\draw[arr] (cal)--(interval);
+main.tex,85,TeX,template/layout,compiled,\draw[arr] (cal)--(valid);
+main.tex,86,TeX,template/layout,compiled,\draw[arr] (interval)--(eff);
+main.tex,87,TeX,template/layout,compiled,"\node[note,below=9mm of train,text width=.19\textwidth] (fallback)"
+main.tex,88,prose/method,"source code, cited source, or scoped interpretation",reviewed,{Validation gate: use the explanation scale only when it improves a prespecified training-only objective; otherwise set $s\equiv1$ and recover Standard CP.};
+main.tex,89,TeX,template/layout,compiled,\draw[arr] (train)--(fallback);
+main.tex,90,TeX,template/layout,compiled,\end{tikzpicture}
+main.tex,91,TeX,template/layout,compiled,\caption{Central claim and data separation.  Explanation conditioning does not
+main.tex,92,prose/method,"source code, cited source, or scoped interpretation",reviewed,create validity by itself.  Validity follows from fixing the positive score
+main.tex,93,prose/method,"source code, cited source, or scoped interpretation",reviewed,scale before calibration; explanations can improve efficiency only when they
+main.tex,94,prose/method,"source code, cited source, or scoped interpretation",reviewed,carry stable information about conditional residual magnitude.}
+main.tex,95,TeX,template/layout,compiled,\label{fig:central_claim}
+main.tex,96,TeX,template/layout,compiled,\end{figure*}
+main.tex,97,blank,formatting,n/a,
+main.tex,98,TeX,template/layout,compiled,\noindent\fbox{\begin{minipage}{.95\linewidth}\small
+main.tex,99,TeX,template/layout,compiled,\textbf{Main claim.} EC-NCS is a validity-preserving mechanism for reallocating
+main.tex,100,prose/method,"source code, cited source, or scoped interpretation",reviewed,conformal interval width using explanation-derived residual-scale information.
+main.tex,101,prose/method,"source code, cited source, or scoped interpretation",reviewed,"For any positive scale learned without calibration or test labels, the method"
+main.tex,102,prose/method,"source code, cited source, or scoped interpretation",reviewed,retains marginal split-conformal coverage under exchangeability.  It is more
+main.tex,103,prose/method,"source code, cited source, or scoped interpretation",reviewed,efficient than Standard CP only when the explanation summary stably predicts
+main.tex,104,prose/method,"source code, cited source, or scoped interpretation",reviewed,the conditional residual quantile.  The controlled experiment demonstrates
+main.tex,105,prose/method,"source code, cited source, or scoped interpretation",reviewed,"this sufficient mechanism; the network experiments measure when it transfers,"
+main.tex,106,prose/method,"source code, cited source, or scoped interpretation",reviewed,"when a strong adaptive baseline is preferable, and when the method should"
+main.tex,107,prose/method,"source code, cited source, or scoped interpretation",reviewed,fall back to Standard CP.
+main.tex,108,TeX,template/layout,compiled,\end{minipage}}
+main.tex,109,blank,formatting,n/a,
+main.tex,110,TeX,template/layout,compiled,\section{Related Work}
+main.tex,111,TeX,template/layout,compiled,\label{sec:related}
+main.tex,112,prose/method,"source code, cited source, or scoped interpretation",reviewed,Split CP offers marginal predictive coverage under exchangeability~\cite{lei2018distribution}. CQR combines conditional quantile regression with conformal calibration~\cite{romano2019cqr}. Locally adaptive methods normalize residuals by a l
+main.tex,113,blank,formatting,n/a,
+main.tex,114,prose/method,"source code, cited source, or scoped interpretation",reviewed,"SHAP attributes predictions using Shapley values~\cite{lundberg2017}. Feature attributions describe model behavior, not epistemic truth or error scale. EC-NCS therefore treats the attribution summary as a candidate conditioning variable and"
+main.tex,115,blank,formatting,n/a,
+main.tex,116,prose/method,"source code, cited source, or scoped interpretation",reviewed,"Network measurements are clustered and shifted. Hierarchical CP formalizes inference when exchangeable groups contain dependent observations~\cite{dunn2023hierarchical,lee2026hierarchical}. Weighted CP provides a coverage result under covar"
+main.tex,117,blank,formatting,n/a,
+main.tex,118,TeX,template/layout,compiled,\section{Problem Formulation}
+main.tex,119,TeX,template/layout,compiled,\label{sec:problem}
+main.tex,120,prose/method,"source code, cited source, or scoped interpretation",reviewed,"Let $X\in\mathcal X$ contain features available before the delay outcome $Y\in\mathbb R$ is observed, and let $\widehat f(X)$ be a fitted delay predictor. Define $R=|Y-\widehat f(X)|$. A $1-\alpha$ interval procedure returns $C_\alpha(X)$ a"
+main.tex,121,TeX,template/layout,compiled,\begin{equation}
+main.tex,122,TeX,template/layout,compiled,\Pr\{Y\in C_\alpha(X)\}\geq 1-\alpha.
+main.tex,123,TeX,template/layout,compiled,\end{equation}
+main.tex,124,prose/method,"source code, cited source, or scoped interpretation",reviewed,We evaluate efficiency by mean width and the Winkler score. Group-wise coverage is a diagnostic unless a group-specific conformal construction and its assumptions are invoked.
+main.tex,125,blank,formatting,n/a,
+main.tex,126,prose/method,"source code, cited source, or scoped interpretation",reviewed,Let $E(X;\widehat f)\in\mathbb R^p$ denote an explanation vector computed without the current label. We use an attribution-strength summary
+main.tex,127,TeX,template/layout,compiled,\begin{equation}
+main.tex,128,TeX,template/layout,compiled,"\Phi(X)=\sum_{j=1}^p |E_j(X;\widehat f)|,"
+main.tex,129,TeX,template/layout,compiled,\end{equation}
+main.tex,130,prose/method,"source code, cited source, or scoped interpretation",reviewed,"followed by a training-fitted empirical cumulative distribution transform $Z=F_{\Phi,\mathrm{tr}}\{\Phi(X)\}\in[0,1]$. The transform makes bin edges comparable across models but does not give $Z$ a physical-network interpretation."
+main.tex,131,blank,formatting,n/a,
+main.tex,132,TeX,template/layout,compiled,\section{EC-NCS Method}
+main.tex,133,TeX,template/layout,compiled,\label{sec:method}
+main.tex,134,TeX,template/layout,compiled,\subsection{Training-only explanation scale}
+main.tex,135,prose/method,"source code, cited source, or scoped interpretation",reviewed,"The proper-training sample is used to fit $\widehat f$, compute out-of-fold residuals, and learn a positive function $s(Z)$. The implemented nested variant divides $Z$ into $K$ bins. Within bin $k$, a run-balanced median residual is shrunk "
+main.tex,136,TeX,template/layout,compiled,\begin{equation}
+main.tex,137,prose/method,"source code, cited source, or scoped interpretation",reviewed,"s_k=\operatorname{clip}\!\left[\exp\{\lambda\log(m_k/m_0)\},s_{\min},s_{\max}\right]."
+main.tex,138,TeX,template/layout,compiled,\end{equation}
+main.tex,139,prose/method,"source code, cited source, or scoped interpretation",reviewed,"The median scale is normalized to one for identifiability. The candidate grid $(K,\lambda,s_{\max})$ is evaluated only inside the outer-training runs."
+main.tex,140,blank,formatting,n/a,
+main.tex,141,TeX,template/layout,compiled,\subsection{Conformal calibration}
+main.tex,142,prose/method,"source code, cited source, or scoped interpretation",reviewed,"After $\widehat f$, $\Phi$, and $s$ are fixed, calibration scores are"
+main.tex,143,TeX,template/layout,compiled,\begin{equation}
+main.tex,144,prose/method,"source code, cited source, or scoped interpretation",reviewed,A_i=\frac{|Y_i-\widehat f(X_i)|}{s\{Z_i\}}.
+main.tex,145,TeX,template/layout,compiled,\end{equation}
+main.tex,146,prose/method,"source code, cited source, or scoped interpretation",reviewed,"With $q$ equal to the finite-sample conformal quantile at level $1-\alpha$, the interval is"
+main.tex,147,TeX,template/layout,compiled,\begin{equation}
+main.tex,148,prose/method,"source code, cited source, or scoped interpretation",reviewed,"C_\alpha(x)=[\widehat f(x)-q s\{Z(x)\},\widehat f(x)+q s\{Z(x)\}]."
+main.tex,149,TeX,template/layout,compiled,\label{eq:maininterval}
+main.tex,150,TeX,template/layout,compiled,\end{equation}
+main.tex,151,prose/method,"source code, cited source, or scoped interpretation",reviewed,"A constant $s$ cancels through calibration, so Eq.~\eqref{eq:maininterval} becomes Standard CP exactly."
+main.tex,152,blank,formatting,n/a,
+main.tex,153,TeX,template/layout,compiled,\subsection{Nested selection and fallback}
+main.tex,154,prose/method,"source code, cited source, or scoped interpretation",reviewed,"Within the outer-training partition, complete runs are split again into fit, calibration, and validation subsets. Candidate scales are ranked by a prespecified combination of worst RSRP-tertile coverage error and relative Winkler score. The"
+main.tex,155,blank,formatting,n/a,
+main.tex,156,prose/method,"source code, cited source, or scoped interpretation",reviewed,"This 1\% gate is an empirical guardrail, not the high-probability selector in Theorem~\ref{thm:safe_selection}. The formal result requires bounded run-level loss and a confidence-radius threshold. We retain this distinction throughout."
+main.tex,157,blank,formatting,n/a,
+main.tex,158,TeX,template/layout,compiled,\begin{figure}[t]
+main.tex,159,TeX,template/layout,compiled,\caption{Nested EC-NCS with Standard-CP fallback.}
+main.tex,160,TeX,template/layout,compiled,\label{alg:ecncs}
+main.tex,161,TeX,template/layout,compiled,\small
+main.tex,162,TeX,template/layout,compiled,\begin{enumerate}
+main.tex,163,TeX,template/layout,compiled,"\item Split complete groups into outer training, calibration, and test groups."
+main.tex,164,TeX,template/layout,compiled,"\item Within outer training, fit candidates and evaluate them on disjoint validation groups."
+main.tex,165,TeX,template/layout,compiled,\item Select a candidate using the prespecified gate; otherwise select constant $s\equiv1$.
+main.tex,166,TeX,template/layout,compiled,"\item Refit predictor, explanation map, and scale using outer training only."
+main.tex,167,TeX,template/layout,compiled,\item Calibrate $|Y_i-\widehat f(X_i)|/s\{Z_i\}$ on outer calibration.
+main.tex,168,TeX,template/layout,compiled,\item Return Eq.~\eqref{eq:maininterval} on untouched test groups.
+main.tex,169,TeX,template/layout,compiled,\end{enumerate}
+main.tex,170,TeX,template/layout,compiled,\end{figure}
+main.tex,171,blank,formatting,n/a,
+main.tex,172,TeX,template/layout,compiled,\section{Theoretical Results}
+main.tex,173,TeX,template/layout,compiled,\label{sec:theorysummary}
+main.tex,174,prose/method,"source code, cited source, or scoped interpretation",reviewed,"The complete statements and proofs appear in Appendix~\ref{sec:ecncs_theory}. The central validity result is conventional in mechanism but important in scope: conditional on proper training, any fixed positive explanation scale produces exc"
+main.tex,175,blank,formatting,n/a,
+main.tex,176,prose/method,"source code, cited source, or scoped interpretation",reviewed,The efficiency results are specific to the proposed conditioning view. The oracle symmetric radius is the conditional residual quantile $Q_{1-\alpha}(R\mid\Phi)$; it minimizes conditional expected width subject to conditional coverage and m
+main.tex,177,blank,formatting,n/a,
+main.tex,178,prose/method,"source code, cited source, or scoped interpretation",reviewed,"At the selection level, Theorem~\ref{thm:safe_selection} gives a high-probability non-inferiority result for a bounded run-level validation loss when the improvement gate exceeds a Hoeffding confidence radius and fresh outer calibration fol"
+main.tex,179,blank,formatting,n/a,
+main.tex,180,TeX,template/layout,compiled,\section{Experimental Design}
+main.tex,181,TeX,template/layout,compiled,\label{sec:experiments}
+main.tex,182,TeX,template/layout,compiled,\subsection{Controlled heteroscedastic mechanism}
+main.tex,183,prose/method,"source code, cited source, or scoped interpretation",reviewed,"The controlled data-generating process creates an observed explanation variable that controls residual scale and a null variable with the same marginal form but no residual information. Ten paired seeds compare Standard CP, null stratificat"
+main.tex,184,blank,formatting,n/a,
+main.tex,185,TeX,template/layout,compiled,\subsection{WUE and NTNU controlled 5G measurements}
+main.tex,186,data claim,sampling_audit.csv,verified,"The public multi-site dataset contains packet-level one-way-delay measurements from WUE and NTNU~\cite{wuentnu}. The loader uniformly samples 30,000 rows from each complete file after scanning 11,958,804 WUE rows and 12,678,732 NTNU rows. I"
+main.tex,187,blank,formatting,n/a,
+main.tex,188,prose/method,"source code, cited source, or scoped interpretation",reviewed,Train/calibration/test groups are disjoint. We use ten seeds for within-site OWD results. Cross-site WUE$\rightarrow$NTNU and NTNU$\rightarrow$WUE evaluations are stress tests without a standard exchangeability guarantee. The automatically 
+main.tex,189,blank,formatting,n/a,
+main.tex,190,TeX,template/layout,compiled,\subsection{CICV5G mobile real-network measurements}
+main.tex,191,prose/method,"source code, cited source, or scoped interpretation",reviewed,"CICV5G records vehicle--5G--cloud measurements on public n78 and private n8 networks across urban, arterial, and rural/off-road driving~\cite{cicv5gpaper,cicv5gdata}. The assembled analysis set contains \CICRows{} rows, including \CICOrdina"
+main.tex,192,blank,formatting,n/a,
+main.tex,193,prose/method,"source code, cited source, or scoped interpretation",reviewed,"The run-disjoint evaluation uses ten unseen-run splits for RF and MLP models. Physical public/private, environment, and RSRP-tertile groups are evaluation diagnostics fixed without test residuals. W2S runs are external distribution-shift st"
+main.tex,194,blank,formatting,n/a,
+main.tex,195,TeX,template/layout,compiled,"\subsection{Baselines, metrics, and inference}"
+main.tex,196,prose/method,"source code, cited source, or scoped interpretation",reviewed,"Baselines are Standard CP, OOF normalized CP, CQR, traffic-index Mondrian CP where applicable, null-explanation stratification, and EC-NCS. Point models are RF, MLP, FT-Transformer, and quantile gradient boosting for CQR. The nominal covera"
+main.tex,197,blank,formatting,n/a,
+main.tex,198,TeX,template/layout,compiled,\section{Results}
+main.tex,199,TeX,template/layout,compiled,\label{sec:results}
+main.tex,200,TeX,template/layout,compiled,\subsection{Controlled mechanism evidence}
+main.tex,201,result claim,controlled_heteroscedastic_mechanism.csv + paired tests,verified,Table~\ref{tab:controlled} and Fig.~\ref{fig:controlled} isolate the case for which explanations truly rank residual difficulty. EC-NCS Stratified reduces mean width by 0.071 and Winkler score by 0.295 relative to Standard CP. Both paired c
+main.tex,202,blank,formatting,n/a,
+main.tex,203,TeX,template/layout,compiled,\begin{table}[t]
+main.tex,204,TeX,template/layout,compiled,"\caption{Controlled mechanism study, mean across ten paired seeds.}"
+main.tex,205,TeX,template/layout,compiled,\label{tab:controlled}
+main.tex,206,TeX,template/layout,compiled,\centering\small\input{tables/controlled}
+main.tex,207,TeX,template/layout,compiled,\end{table}
+main.tex,208,TeX,template/layout,compiled,\begin{figure}[t]
+main.tex,209,TeX,template/layout,compiled,\centering\includegraphics[width=\linewidth]{figures/controlled_mechanism}
+main.tex,210,TeX,template/layout,compiled,\caption{Controlled evidence. Informative explanation strata improve width and Winkler score; error bars and corrected tests are seed based.}
+main.tex,211,TeX,template/layout,compiled,\label{fig:controlled}
+main.tex,212,TeX,template/layout,compiled,\end{figure}
+main.tex,213,blank,formatting,n/a,
+main.tex,214,TeX,template/layout,compiled,\subsection{WUE/NTNU within-site OWD}
+main.tex,215,prose/method,"source code, cited source, or scoped interpretation",reviewed,"For RF, all three methods remain near 0.90 coverage at both sites (Table~\ref{tab:owd}). OOF normalized CP has the smallest mean width and Winkler score. EC-NCS Stratified changes the allocation of width but does not improve aggregate effic"
+main.tex,216,blank,formatting,n/a,
+main.tex,217,TeX,template/layout,compiled,\begin{table*}[t]
+main.tex,218,TeX,template/layout,compiled,"\caption{RF within-site OWD results, mean over ten group-disjoint seeds.}"
+main.tex,219,TeX,template/layout,compiled,\label{tab:owd}
+main.tex,220,TeX,template/layout,compiled,\centering\small\input{tables/owd_rf}
+main.tex,221,TeX,template/layout,compiled,\end{table*}
+main.tex,222,TeX,template/layout,compiled,\begin{figure*}[t]
+main.tex,223,TeX,template/layout,compiled,\centering\includegraphics[width=.82\textwidth]{figures/owd_overall}
+main.tex,224,TeX,template/layout,compiled,\caption{WUE/NTNU OWD overall coverage and width. The dashed line is the 0.90 target. Detailed MLP and FT-Transformer panels belong in supplementary material because their point-model performance is weak.}
+main.tex,225,TeX,template/layout,compiled,\label{fig:owd}
+main.tex,226,TeX,template/layout,compiled,\end{figure*}
+main.tex,227,blank,formatting,n/a,
+main.tex,228,prose/method,"source code, cited source, or scoped interpretation",reviewed,The weighted power-law variant chooses $\beta=0$ in nearly every model/site split and is therefore identical to Standard CP in those cases. It must not be presented as an active explanation-conditioned improvement. We retain it only as an a
+main.tex,229,blank,formatting,n/a,
+main.tex,230,TeX,template/layout,compiled,\subsection{Cross-site stress testing}
+main.tex,231,prose/method,"source code, cited source, or scoped interpretation",reviewed,"Figure~\ref{fig:transfer} reports WUE$\leftrightarrow$NTNU transfer. RF coverage ranges close to nominal, but the calibration and target sites are not exchangeable by construction. Consequently these are robustness diagnostics, not conforma"
+main.tex,232,blank,formatting,n/a,
+main.tex,233,TeX,template/layout,compiled,\begin{figure*}[t]
+main.tex,234,TeX,template/layout,compiled,\centering\includegraphics[width=.82\textwidth]{figures/owd_transfer}
+main.tex,235,TeX,template/layout,compiled,\caption{Cross-site OWD stress test. Calibration occurs at the source site and evaluation at the other site; no standard split-conformal coverage claim is made.}
+main.tex,236,TeX,template/layout,compiled,\label{fig:transfer}
+main.tex,237,TeX,template/layout,compiled,\end{figure*}
+main.tex,238,blank,formatting,n/a,
+main.tex,239,TeX,template/layout,compiled,\subsection{Completed CICV5G unseen-run evidence}
+main.tex,240,result claim,CICV5G result CSVs,verified,The completed ungated CICV5G experiment is an informative failure analysis. Table~\ref{tab:cic} shows that RF EC-NCS Stratified raises mean coverage from 0.883 to 0.886 but expands mean width from 69.5 to 927.2. CQR obtains 0.902 coverage w
+main.tex,241,blank,formatting,n/a,
+main.tex,242,TeX,template/layout,compiled,\begin{table}[t]
+main.tex,243,TeX,template/layout,compiled,"\caption{Completed CICV5G RF ordinary-run experiment, mean over ten group-disjoint seeds. $|\Delta_{.90}|$ is absolute coverage error.}"
+main.tex,244,TeX,template/layout,compiled,\label{tab:cic}
+main.tex,245,TeX,template/layout,compiled,\centering\scriptsize\input{tables/cicv5g_rf}
+main.tex,246,TeX,template/layout,compiled,\end{table}
+main.tex,247,TeX,template/layout,compiled,\begin{figure*}[t]
+main.tex,248,TeX,template/layout,compiled,\centering
+main.tex,249,TeX,template/layout,compiled,\includegraphics[width=.48\textwidth]{figures/cicv5g_overall}\hfill
+main.tex,250,TeX,template/layout,compiled,\includegraphics[width=.48\textwidth]{figures/cicv5g_worst_rsrp}
+main.tex,251,TeX,template/layout,compiled,\caption{Completed CICV5G ordinary-run results: aggregate metrics (left) and physical RSRP-tertile diagnostics (right). EC-NCS reallocates width toward difficult signal groups but the ungated scale is inefficient.}
+main.tex,252,TeX,template/layout,compiled,\label{fig:cic}
+main.tex,253,TeX,template/layout,compiled,\end{figure*}
+main.tex,254,blank,formatting,n/a,
+main.tex,255,result claim,CICV5G result CSVs,verified,"The worst RSRP-tertile diagnostic moves in the intended direction for RF: the mean worst-group coverage increases from 0.679 for Standard CP to 0.788 for EC-NCS Stratified. This is an empirical conditional diagnostic, not a group-conditiona"
+main.tex,256,blank,formatting,n/a,
+main.tex,257,TeX,template/layout,compiled,\subsection{Nested mobile-network experiment}
+main.tex,258,TeX,template/layout,compiled,\label{sec:nestedresults}
+main.tex,259,pending result,nested archive absent,blocked,"\NestedStatus. The locked protocol trains explanation scales only on outer-training runs, recalibrates on untouched outer-calibration runs, and evaluates unseen ordinary runs. Transmission-frequency stress runs form five fixed confirmatory "
+main.tex,260,blank,formatting,n/a,
+main.tex,261,TeX,template/layout,compiled,"\subsection{Degradation, latency, and operational diagnostics}"
+main.tex,262,prose/method,"source code, cited source, or scoped interpretation",reviewed,The valid degradation diagnostic corrupts the explanation signal used by the stratified mechanism. At complete corruption all rows share a constant scale and the method reverts algebraically to Standard CP. The degradation curve is a mechan
+main.tex,263,blank,formatting,n/a,
+main.tex,264,result claim,latency.csv,verified,"End-to-end WUE/NTNU test latency includes prediction, explanation, and conformalization. Mean values are approximately 0.119 ms/sample for FT-Transformer, 0.077 ms/sample for MLP, and 3.298 ms/sample for RF in the recorded environment. The "
+main.tex,265,blank,formatting,n/a,
+main.tex,266,prose/method,"source code, cited source, or scoped interpretation",reviewed,"The operational figure is restricted to RF. Its threshold is the 90th percentile of the training target and is called a \emph{training-derived illustrative operating threshold}, not a formal 5G service-level agreement. It is supplementary b"
+main.tex,267,blank,formatting,n/a,
+main.tex,268,TeX,template/layout,compiled,\section{Discussion}
+main.tex,269,TeX,template/layout,compiled,\label{sec:discussion}
+main.tex,270,prose/method,"source code, cited source, or scoped interpretation",reviewed,"The controlled study validates the mechanism predicted by the oracle theory: when explanations stably rank the conditional residual quantile, adaptive radii can improve interval scoring. The real-network studies show why that condition cann"
+main.tex,271,blank,formatting,n/a,
+main.tex,272,prose/method,"source code, cited source, or scoped interpretation",reviewed,"The method's networking value lies in auditable uncertainty allocation, not in changing point predictions. A network operator can inspect whether a proposed adaptive interval preserves marginal coverage, whether width is concentrated in phy"
+main.tex,273,blank,formatting,n/a,
+main.tex,274,prose/method,"source code, cited source, or scoped interpretation",reviewed,The theoretical and empirical contributions have different scopes. The finite-sample theorem covers a fixed positive scale under exchangeability. The oracle and efficiency results are population characterizations. The safe-selection theorem
+main.tex,275,blank,formatting,n/a,
+main.tex,276,TeX,template/layout,compiled,\section{Limitations and Reproducibility}
+main.tex,277,TeX,template/layout,compiled,\label{sec:limitations}
+main.tex,278,prose/method,"source code, cited source, or scoped interpretation",reviewed,"First, no method provides arbitrary distribution-free conditional coverage. Second, WUE/NTNU traffic-index strata have no expert-validated semantic labels. Third, CICV5G runs are real mobile measurements but still represent the networks, ro"
+main.tex,279,blank,formatting,n/a,
+main.tex,280,prose/method,"source code, cited source, or scoped interpretation",reviewed,"The release bundle records data provenance, complete-file sampling counts, excluded leakage-prone fields, group overlap, random seeds, hyperparameter grids, selected fallbacks, latency components, bootstrap intervals, raw paired tests, Holm"
+main.tex,281,blank,formatting,n/a,
+main.tex,282,TeX,template/layout,compiled,\section{Conclusion}
+main.tex,283,prose/method,"source code, cited source, or scoped interpretation",reviewed,EC-NCS is best understood as a validity-preserving interface between explanations and normalized conformal scores. Its marginal coverage follows from data separation and exchangeability; its efficiency requires explanations that estimate re
+main.tex,284,blank,formatting,n/a,
+main.tex,285,TeX,template/layout,compiled,\appendices
+main.tex,286,TeX,template/layout,compiled,\input{EC_NCS_Theory_Appendix}
+main.tex,287,blank,formatting,n/a,
+main.tex,288,TeX,template/layout,compiled,\section{Additional Protocol and Claim Boundaries}
+main.tex,289,TeX,template/layout,compiled,\label{app:audit}
+main.tex,290,TeX,template/layout,compiled,\subsection{Dataset roles}
+main.tex,291,prose/method,"source code, cited source, or scoped interpretation",reviewed,The controlled data-generating process is mechanism evidence. WUE/NTNU within-site evaluation is exchangeability-based empirical validation at two controlled sites. Cross-site transfer and CICV5G W2S are distribution-shift diagnostics. CICV
+main.tex,292,blank,formatting,n/a,
+main.tex,293,TeX,template/layout,compiled,\subsection{Prohibited manuscript substitutions}
+main.tex,294,prose/method,"source code, cited source, or scoped interpretation",reviewed,"The phrases ``conditional coverage guarantee,'' ``normal/transition/congestion regimes,'' ``formal 5G SLA,'' ``negligible overhead,'' and ``statistically significant'' may be used only when their explicit assumptions or corrected tests just"
+main.tex,295,blank,formatting,n/a,
+main.tex,296,TeX,template/layout,compiled,\subsection{Nested-result release checklist}
+main.tex,297,pending result,nested archive absent,blocked,"Before replacing \NestedStatus, verify: (i) all expected seed--model runs completed; (ii) outer train/calibration/test and fixed confirmation folds have zero run overlap; (iii) scale parameters use training labels only; (iv) the selected ru"
+main.tex,298,blank,formatting,n/a,
+main.tex,299,TeX,template/layout,compiled,\input{EC_NCS_Previous_Results_Supplement}
+main.tex,300,blank,formatting,n/a,
+main.tex,301,TeX,template/layout,compiled,\bibliographystyle{unsrt}
+main.tex,302,TeX,template/layout,compiled,\bibliography{references}
+main.tex,303,TeX,template/layout,compiled,\end{document}
+EC_NCS_Theory_Appendix.tex,1,comment,author note,review,% Standalone theoretical appendix for EC-NCS.
+EC_NCS_Theory_Appendix.tex,2,comment,author note,review,"% Required packages: amsmath, amssymb, amsthm, mathtools, booktabs, algorithm, algpseudocode"
+EC_NCS_Theory_Appendix.tex,3,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,4,TeX,template/layout,compiled,\section{Theory of Explanation-Conditioned Normalized Conformal Prediction}
+EC_NCS_Theory_Appendix.tex,5,TeX,template/layout,compiled,\label{sec:ecncs_theory}
+EC_NCS_Theory_Appendix.tex,6,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,7,prose/method,"source code, cited source, or scoped interpretation",reviewed,This section develops explanation-conditioned normalized conformal prediction
+EC_NCS_Theory_Appendix.tex,8,prose/method,"source code, cited source, or scoped interpretation",reviewed,(EC-NCS) as a scaled-score conformal method.  The results separate three
+EC_NCS_Theory_Appendix.tex,9,prose/method,"source code, cited source, or scoped interpretation",reviewed,"questions that should not be conflated: (i) finite-sample marginal validity,"
+EC_NCS_Theory_Appendix.tex,10,prose/method,"source code, cited source, or scoped interpretation",reviewed,"(ii) efficiency when explanations reveal residual heterogeneity, and (iii)"
+EC_NCS_Theory_Appendix.tex,11,prose/method,"source code, cited source, or scoped interpretation",reviewed,robustness to clustered measurements and covariate shift.  The construction
+EC_NCS_Theory_Appendix.tex,12,prose/method,"source code, cited source, or scoped interpretation",reviewed,builds on split conformal regression~\cite{lei2018distribution} and adaptive
+EC_NCS_Theory_Appendix.tex,13,prose/method,"source code, cited source, or scoped interpretation",reviewed,"conformal intervals~\cite{romano2019cqr}, while the explanation-conditioned"
+EC_NCS_Theory_Appendix.tex,14,prose/method,"source code, cited source, or scoped interpretation",reviewed,oracle and bounds below are specific to EC-NCS.
+EC_NCS_Theory_Appendix.tex,15,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,16,TeX,template/layout,compiled,\subsection{Setup}
+EC_NCS_Theory_Appendix.tex,17,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,18,prose/method,"source code, cited source, or scoped interpretation",reviewed,"Let $Z=(X,Y)\sim P$, let $\widehat f:\mathcal X\to\mathbb R$ be a point"
+EC_NCS_Theory_Appendix.tex,19,prose/method,"source code, cited source, or scoped interpretation",reviewed,"predictor, and define the absolute residual"
+EC_NCS_Theory_Appendix.tex,20,TeX,template/layout,compiled,\begin{equation}
+EC_NCS_Theory_Appendix.tex,21,prose/method,"source code, cited source, or scoped interpretation",reviewed,R=|Y-\widehat f(X)|.
+EC_NCS_Theory_Appendix.tex,22,TeX,template/layout,compiled,\end{equation}
+EC_NCS_Theory_Appendix.tex,23,prose/method,"source code, cited source, or scoped interpretation",reviewed,The explanation map $E(X;\widehat f)$ is computed without using $Y$.  A
+EC_NCS_Theory_Appendix.tex,24,prose/method,"source code, cited source, or scoped interpretation",reviewed,measurable summary $\Phi(X)=h\{E(X;\widehat f)\}$ is converted into a strictly
+EC_NCS_Theory_Appendix.tex,25,prose/method,"source code, cited source, or scoped interpretation",reviewed,positive scale $s(\Phi(X))$.  Both $\widehat f$ and $s$ are fitted using a
+EC_NCS_Theory_Appendix.tex,26,prose/method,"source code, cited source, or scoped interpretation",reviewed,proper training sample and are thereafter fixed.  On a disjoint calibration
+EC_NCS_Theory_Appendix.tex,27,prose/method,"source code, cited source, or scoped interpretation",reviewed,"sample $(X_i,Y_i)_{i=1}^{n}$, EC-NCS uses"
+EC_NCS_Theory_Appendix.tex,28,TeX,template/layout,compiled,\begin{equation}
+EC_NCS_Theory_Appendix.tex,29,prose/method,"source code, cited source, or scoped interpretation",reviewed,A_i=\frac{|Y_i-\widehat f(X_i)|}{s\{\Phi(X_i)\}}.
+EC_NCS_Theory_Appendix.tex,30,TeX,template/layout,compiled,\label{eq:ecncs_score}
+EC_NCS_Theory_Appendix.tex,31,TeX,template/layout,compiled,\end{equation}
+EC_NCS_Theory_Appendix.tex,32,prose/method,"source code, cited source, or scoped interpretation",reviewed,"Let $k=\lceil(n+1)(1-\alpha)\rceil$ and let $\widehat q=A_{(k)}$, with"
+EC_NCS_Theory_Appendix.tex,33,prose/method,"source code, cited source, or scoped interpretation",reviewed,$A_{(n+1)}=+\infty$ when $k=n+1$.  The prediction interval is
+EC_NCS_Theory_Appendix.tex,34,TeX,template/layout,compiled,\begin{equation}
+EC_NCS_Theory_Appendix.tex,35,TeX,template/layout,compiled,\widehat C_\alpha(x)=
+EC_NCS_Theory_Appendix.tex,36,TeX,template/layout,compiled,"\left[\widehat f(x)-\widehat q s\{\Phi(x)\},"
+EC_NCS_Theory_Appendix.tex,37,TeX,template/layout,compiled,\widehat f(x)+\widehat q s\{\Phi(x)\}\right].
+EC_NCS_Theory_Appendix.tex,38,TeX,template/layout,compiled,\label{eq:ecncs_interval}
+EC_NCS_Theory_Appendix.tex,39,TeX,template/layout,compiled,\end{equation}
+EC_NCS_Theory_Appendix.tex,40,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,41,TeX,template/layout,compiled,\begin{assumption}[Split independence and exchangeability]
+EC_NCS_Theory_Appendix.tex,42,TeX,template/layout,compiled,\label{ass:exchangeability}
+EC_NCS_Theory_Appendix.tex,43,prose/method,"source code, cited source, or scoped interpretation",reviewed,"Conditional on the proper training sample, the calibration observations and"
+EC_NCS_Theory_Appendix.tex,44,prose/method,"source code, cited source, or scoped interpretation",reviewed,"the future observation are exchangeable.  The fitted objects $\widehat f$,"
+EC_NCS_Theory_Appendix.tex,45,prose/method,"source code, cited source, or scoped interpretation",reviewed,"$E$, $h$, and $s$ do not use calibration or test labels."
+EC_NCS_Theory_Appendix.tex,46,TeX,template/layout,compiled,\end{assumption}
+EC_NCS_Theory_Appendix.tex,47,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,48,theorem,mathematical proof in following lines,assumption-scoped,\begin{theorem}[Finite-sample marginal validity]
+EC_NCS_Theory_Appendix.tex,49,TeX,template/layout,compiled,\label{thm:marginal}
+EC_NCS_Theory_Appendix.tex,50,prose/method,"source code, cited source, or scoped interpretation",reviewed,"Under Assumption~\ref{ass:exchangeability},"
+EC_NCS_Theory_Appendix.tex,51,TeX,template/layout,compiled,\begin{equation}
+EC_NCS_Theory_Appendix.tex,52,TeX,template/layout,compiled,\Pr\{Y_{n+1}\in\widehat C_\alpha(X_{n+1})\mid\mathcal D_{\rm tr}\}
+EC_NCS_Theory_Appendix.tex,53,TeX,template/layout,compiled,\geq 1-\alpha.
+EC_NCS_Theory_Appendix.tex,54,TeX,template/layout,compiled,\end{equation}
+EC_NCS_Theory_Appendix.tex,55,theory/proof,appendix derivation,assumption-scoped,"If the normalized scores have no ties, the coverage is at most"
+EC_NCS_Theory_Appendix.tex,56,theory/proof,appendix derivation,assumption-scoped,$1-\alpha+1/(n+1)$.
+EC_NCS_Theory_Appendix.tex,57,theory/proof,appendix derivation,assumption-scoped,\end{theorem}
+EC_NCS_Theory_Appendix.tex,58,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,59,theory/proof,appendix derivation,assumption-scoped,\begin{proof}
+EC_NCS_Theory_Appendix.tex,60,theory/proof,appendix derivation,assumption-scoped,"After conditioning on the proper training sample, the map"
+EC_NCS_Theory_Appendix.tex,61,theory/proof,appendix derivation,assumption-scoped,"$(x,y)\mapsto |y-\widehat f(x)|/s\{\Phi(x)\}$ is fixed.  Hence the $n+1$"
+EC_NCS_Theory_Appendix.tex,62,theory/proof,appendix derivation,assumption-scoped,normalized scores are exchangeable.  The rank of the future score is uniform
+EC_NCS_Theory_Appendix.tex,63,theory/proof,appendix derivation,assumption-scoped,"over $\{1,\ldots,n+1\}$ (or stochastically no larger under ties).  Therefore"
+EC_NCS_Theory_Appendix.tex,64,theory/proof,appendix derivation,assumption-scoped,the future score is no larger than the $k$th calibration order statistic with
+EC_NCS_Theory_Appendix.tex,65,theory/proof,appendix derivation,assumption-scoped,probability at least $k/(n+1)\geq1-\alpha$.  The interval event in
+EC_NCS_Theory_Appendix.tex,66,theory/proof,appendix derivation,assumption-scoped,Eq.~\eqref{eq:ecncs_interval} is exactly this score event.  The upper bound
+EC_NCS_Theory_Appendix.tex,67,theory/proof,appendix derivation,assumption-scoped,under no ties follows from $k/(n+1)<1-\alpha+1/(n+1)$.
+EC_NCS_Theory_Appendix.tex,68,theory/proof,appendix derivation,assumption-scoped,\end{proof}
+EC_NCS_Theory_Appendix.tex,69,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,70,theory/proof,appendix derivation,assumption-scoped,"The theorem allows any positive explanation scale, including a misspecified"
+EC_NCS_Theory_Appendix.tex,71,theory/proof,appendix derivation,assumption-scoped,"or constant one.  Explanation quality affects efficiency, not this marginal"
+EC_NCS_Theory_Appendix.tex,72,theory/proof,appendix derivation,assumption-scoped,validity statement.
+EC_NCS_Theory_Appendix.tex,73,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,74,theory/proof,appendix derivation,assumption-scoped,\subsection{Oracle scale and efficiency}
+EC_NCS_Theory_Appendix.tex,75,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,76,theory/proof,appendix derivation,assumption-scoped,"For a nonnegative random variable $V$, write"
+EC_NCS_Theory_Appendix.tex,77,theory/proof,appendix derivation,assumption-scoped,$Q_\tau(V\mid\Phi=\phi)=\inf\{r:\Pr(V\leq r\mid\Phi=\phi)\geq\tau\}$.
+EC_NCS_Theory_Appendix.tex,78,theory/proof,appendix derivation,assumption-scoped,Consider symmetric intervals centred at $\widehat f(x)$ with a
+EC_NCS_Theory_Appendix.tex,79,theory/proof,appendix derivation,assumption-scoped,$\Phi$-measurable radius $r(\Phi)$.
+EC_NCS_Theory_Appendix.tex,80,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,81,theorem,mathematical proof in following lines,assumption-scoped,\begin{theorem}[Oracle explanation-conditioned radius]
+EC_NCS_Theory_Appendix.tex,82,theory/proof,appendix derivation,assumption-scoped,\label{thm:oracle}
+EC_NCS_Theory_Appendix.tex,83,theory/proof,appendix derivation,assumption-scoped,Assume that the conditional distribution function of $R$ given $\Phi=\phi$
+EC_NCS_Theory_Appendix.tex,84,theory/proof,appendix derivation,assumption-scoped,is continuous and strictly increasing near its $(1-\alpha)$ quantile.  Among
+EC_NCS_Theory_Appendix.tex,85,theory/proof,appendix derivation,assumption-scoped,all symmetric intervals satisfying
+EC_NCS_Theory_Appendix.tex,86,theory/proof,appendix derivation,assumption-scoped,\begin{equation}
+EC_NCS_Theory_Appendix.tex,87,theory/proof,appendix derivation,assumption-scoped,"\Pr\{R\leq r(\Phi)\mid\Phi\}\geq1-\alpha\quad\text{a.s.},"
+EC_NCS_Theory_Appendix.tex,88,theory/proof,appendix derivation,assumption-scoped,\label{eq:conditional_constraint}
+EC_NCS_Theory_Appendix.tex,89,theory/proof,appendix derivation,assumption-scoped,\end{equation}
+EC_NCS_Theory_Appendix.tex,90,theory/proof,appendix derivation,assumption-scoped,the unique minimum-width radius is
+EC_NCS_Theory_Appendix.tex,91,theory/proof,appendix derivation,assumption-scoped,\begin{equation}
+EC_NCS_Theory_Appendix.tex,92,theory/proof,appendix derivation,assumption-scoped,r^*(\phi)=Q_{1-\alpha}(R\mid\Phi=\phi).
+EC_NCS_Theory_Appendix.tex,93,theory/proof,appendix derivation,assumption-scoped,\label{eq:oracle_radius}
+EC_NCS_Theory_Appendix.tex,94,theory/proof,appendix derivation,assumption-scoped,\end{equation}
+EC_NCS_Theory_Appendix.tex,95,theory/proof,appendix derivation,assumption-scoped,"Equivalently, EC-NCS has the oracle scale $s^*(\phi)=r^*(\phi)$ and oracle"
+EC_NCS_Theory_Appendix.tex,96,theory/proof,appendix derivation,assumption-scoped,multiplier $q^*=1$.
+EC_NCS_Theory_Appendix.tex,97,theory/proof,appendix derivation,assumption-scoped,\end{theorem}
+EC_NCS_Theory_Appendix.tex,98,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,99,theory/proof,appendix derivation,assumption-scoped,\begin{proof}
+EC_NCS_Theory_Appendix.tex,100,theory/proof,appendix derivation,assumption-scoped,Constraint~\eqref{eq:conditional_constraint} implies
+EC_NCS_Theory_Appendix.tex,101,theory/proof,appendix derivation,assumption-scoped,$r(\phi)\geq Q_{1-\alpha}(R\mid\Phi=\phi)$ almost surely by the definition of
+EC_NCS_Theory_Appendix.tex,102,theory/proof,appendix derivation,assumption-scoped,the conditional quantile.  Thus $\mathbb E[2r(\Phi)]\geq
+EC_NCS_Theory_Appendix.tex,103,theory/proof,appendix derivation,assumption-scoped,\mathbb E[2r^*(\Phi)]$.  Continuity and strict increase give uniqueness.
+EC_NCS_Theory_Appendix.tex,104,theory/proof,appendix derivation,assumption-scoped,\end{proof}
+EC_NCS_Theory_Appendix.tex,105,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,106,theory/proof,appendix derivation,assumption-scoped,"The preceding result is a conditional-coverage oracle, not a claim that a"
+EC_NCS_Theory_Appendix.tex,107,theory/proof,appendix derivation,assumption-scoped,finite-sample estimator achieves arbitrary distribution-free conditional
+EC_NCS_Theory_Appendix.tex,108,theory/proof,appendix derivation,assumption-scoped,coverage.  It identifies what the explanation scale should estimate.
+EC_NCS_Theory_Appendix.tex,109,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,110,theory/proof,appendix derivation,assumption-scoped,"For interval scoring, define the symmetric Winkler loss"
+EC_NCS_Theory_Appendix.tex,111,theory/proof,appendix derivation,assumption-scoped,\begin{equation}
+EC_NCS_Theory_Appendix.tex,112,theory/proof,appendix derivation,assumption-scoped,"\ell_\alpha(R,r)=2r+\frac{2}{\alpha}(R-r)_+."
+EC_NCS_Theory_Appendix.tex,113,theory/proof,appendix derivation,assumption-scoped,\label{eq:winkler_radius}
+EC_NCS_Theory_Appendix.tex,114,theory/proof,appendix derivation,assumption-scoped,\end{equation}
+EC_NCS_Theory_Appendix.tex,115,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,116,theorem,mathematical proof in following lines,assumption-scoped,\begin{theorem}[Winkler optimality and strict gain]
+EC_NCS_Theory_Appendix.tex,117,theory/proof,appendix derivation,assumption-scoped,\label{thm:winkler}
+EC_NCS_Theory_Appendix.tex,118,theory/proof,appendix derivation,assumption-scoped,"Under the conditions of Theorem~\ref{thm:oracle}, $r^*(\Phi)$ uniquely"
+EC_NCS_Theory_Appendix.tex,119,theory/proof,appendix derivation,assumption-scoped,"minimizes $\mathbb E[\ell_\alpha(R,r(\Phi))]$ over all nonnegative"
+EC_NCS_Theory_Appendix.tex,120,theory/proof,appendix derivation,assumption-scoped,$\Phi$-measurable radii.  Let
+EC_NCS_Theory_Appendix.tex,121,theory/proof,appendix derivation,assumption-scoped,$r_0=Q_{1-\alpha}(R)$ be the best constant radius.  Then
+EC_NCS_Theory_Appendix.tex,122,theory/proof,appendix derivation,assumption-scoped,\begin{equation}
+EC_NCS_Theory_Appendix.tex,123,theory/proof,appendix derivation,assumption-scoped,"\mathbb E[\ell_\alpha(R,r^*(\Phi))]"
+EC_NCS_Theory_Appendix.tex,124,theory/proof,appendix derivation,assumption-scoped,"\leq \mathbb E[\ell_\alpha(R,r_0)],"
+EC_NCS_Theory_Appendix.tex,125,theory/proof,appendix derivation,assumption-scoped,\end{equation}
+EC_NCS_Theory_Appendix.tex,126,theory/proof,appendix derivation,assumption-scoped,with strict inequality whenever
+EC_NCS_Theory_Appendix.tex,127,theory/proof,appendix derivation,assumption-scoped,$Q_{1-\alpha}(R\mid\Phi)$ is nonconstant on a set of positive probability.
+EC_NCS_Theory_Appendix.tex,128,theory/proof,appendix derivation,assumption-scoped,\end{theorem}
+EC_NCS_Theory_Appendix.tex,129,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,130,theory/proof,appendix derivation,assumption-scoped,\begin{proof}
+EC_NCS_Theory_Appendix.tex,131,theory/proof,appendix derivation,assumption-scoped,"Condition on $\Phi=\phi$.  At every continuity point, differentiation under"
+EC_NCS_Theory_Appendix.tex,132,theory/proof,appendix derivation,assumption-scoped,the integral gives
+EC_NCS_Theory_Appendix.tex,133,theory/proof,appendix derivation,assumption-scoped,\begin{equation}
+EC_NCS_Theory_Appendix.tex,134,theory/proof,appendix derivation,assumption-scoped,"\frac{\partial}{\partial r}\mathbb E[\ell_\alpha(R,r)\mid\Phi=\phi]"
+EC_NCS_Theory_Appendix.tex,135,theory/proof,appendix derivation,assumption-scoped,=2-\frac{2}{\alpha}\Pr(R>r\mid\Phi=\phi).
+EC_NCS_Theory_Appendix.tex,136,theory/proof,appendix derivation,assumption-scoped,\end{equation}
+EC_NCS_Theory_Appendix.tex,137,theory/proof,appendix derivation,assumption-scoped,The derivative changes sign from negative to positive at the conditional
+EC_NCS_Theory_Appendix.tex,138,theory/proof,appendix derivation,assumption-scoped,"$(1-\alpha)$ quantile, establishing pointwise optimality.  Integrating over"
+EC_NCS_Theory_Appendix.tex,139,theory/proof,appendix derivation,assumption-scoped,$\Phi$ proves global optimality.  Strict conditional identification and a
+EC_NCS_Theory_Appendix.tex,140,theory/proof,appendix derivation,assumption-scoped,"nonconstant oracle radius imply strict improvement over every constant radius,"
+EC_NCS_Theory_Appendix.tex,141,theory/proof,appendix derivation,assumption-scoped,including $r_0$.
+EC_NCS_Theory_Appendix.tex,142,theory/proof,appendix derivation,assumption-scoped,\end{proof}
+EC_NCS_Theory_Appendix.tex,143,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,144,theorem,mathematical proof in following lines,assumption-scoped,\begin{corollary}[Scale-family characterization]
+EC_NCS_Theory_Appendix.tex,145,theory/proof,appendix derivation,assumption-scoped,\label{cor:scale}
+EC_NCS_Theory_Appendix.tex,146,theory/proof,appendix derivation,assumption-scoped,"Suppose $R=\sigma(\Phi)U$, where $U\geq0$, $U\perp\Phi$, and"
+EC_NCS_Theory_Appendix.tex,147,theory/proof,appendix derivation,assumption-scoped,$q_U=Q_{1-\alpha}(U)$.  Then $s^*(\Phi)\propto\sigma(\Phi)$ and
+EC_NCS_Theory_Appendix.tex,148,theory/proof,appendix derivation,assumption-scoped,$r^*(\Phi)=q_U\sigma(\Phi)$.  The oracle adaptive interval has expected width
+EC_NCS_Theory_Appendix.tex,149,theory/proof,appendix derivation,assumption-scoped,$2q_U\mathbb E[\sigma(\Phi)]$ and is strictly Winkler-better than the best
+EC_NCS_Theory_Appendix.tex,150,theory/proof,appendix derivation,assumption-scoped,constant interval whenever $\sigma(\Phi)$ is nonconstant.
+EC_NCS_Theory_Appendix.tex,151,theory/proof,appendix derivation,assumption-scoped,\end{corollary}
+EC_NCS_Theory_Appendix.tex,152,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,153,theory/proof,appendix derivation,assumption-scoped,This result supplies a precise criterion for explanation usefulness:
+EC_NCS_Theory_Appendix.tex,154,theory/proof,appendix derivation,assumption-scoped,$\Phi$ must carry stable information about the conditional residual quantile.
+EC_NCS_Theory_Appendix.tex,155,theory/proof,appendix derivation,assumption-scoped,Explanation magnitude alone is not sufficient.
+EC_NCS_Theory_Appendix.tex,156,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,157,theory/proof,appendix derivation,assumption-scoped,\subsection{Excess risk from estimating the explanation scale}
+EC_NCS_Theory_Appendix.tex,158,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,159,theory/proof,appendix derivation,assumption-scoped,Let $r^*(\Phi)$ be the oracle radius and let
+EC_NCS_Theory_Appendix.tex,160,theory/proof,appendix derivation,assumption-scoped,$\widehat r(\Phi)=\widehat q\widehat s(\Phi)$.  Define
+EC_NCS_Theory_Appendix.tex,161,theory/proof,appendix derivation,assumption-scoped,"$L_\alpha=2\max\{1,(1-\alpha)/\alpha\}$."
+EC_NCS_Theory_Appendix.tex,162,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,163,theorem,mathematical proof in following lines,assumption-scoped,\begin{theorem}[Deterministic excess-Winkler bound]
+EC_NCS_Theory_Appendix.tex,164,theory/proof,appendix derivation,assumption-scoped,\label{thm:excess}
+EC_NCS_Theory_Appendix.tex,165,theory/proof,appendix derivation,assumption-scoped,"For any nonnegative $r_1,r_2$,"
+EC_NCS_Theory_Appendix.tex,166,theory/proof,appendix derivation,assumption-scoped,\begin{equation}
+EC_NCS_Theory_Appendix.tex,167,theory/proof,appendix derivation,assumption-scoped,"|\ell_\alpha(R,r_1)-\ell_\alpha(R,r_2)|"
+EC_NCS_Theory_Appendix.tex,168,theory/proof,appendix derivation,assumption-scoped,\leq L_\alpha|r_1-r_2|.
+EC_NCS_Theory_Appendix.tex,169,theory/proof,appendix derivation,assumption-scoped,\end{equation}
+EC_NCS_Theory_Appendix.tex,170,theory/proof,appendix derivation,assumption-scoped,"Consequently,"
+EC_NCS_Theory_Appendix.tex,171,theory/proof,appendix derivation,assumption-scoped,\begin{align}
+EC_NCS_Theory_Appendix.tex,172,theory/proof,appendix derivation,assumption-scoped,0&\leq
+EC_NCS_Theory_Appendix.tex,173,theory/proof,appendix derivation,assumption-scoped,"\mathbb E[\ell_\alpha(R,\widehat r(\Phi))]"
+EC_NCS_Theory_Appendix.tex,174,theory/proof,appendix derivation,assumption-scoped,"-\mathbb E[\ell_\alpha(R,r^*(\Phi))]\nonumber\\"
+EC_NCS_Theory_Appendix.tex,175,theory/proof,appendix derivation,assumption-scoped,&\leq L_\alpha\mathbb E|\widehat r(\Phi)-r^*(\Phi)|.
+EC_NCS_Theory_Appendix.tex,176,theory/proof,appendix derivation,assumption-scoped,\label{eq:excess_radius}
+EC_NCS_Theory_Appendix.tex,177,theory/proof,appendix derivation,assumption-scoped,\end{align}
+EC_NCS_Theory_Appendix.tex,178,theory/proof,appendix derivation,assumption-scoped,"If $r^*=q^*s^*$, then"
+EC_NCS_Theory_Appendix.tex,179,theory/proof,appendix derivation,assumption-scoped,\begin{equation}
+EC_NCS_Theory_Appendix.tex,180,theory/proof,appendix derivation,assumption-scoped,\mathcal R(\widehat r)-\mathcal R(r^*)
+EC_NCS_Theory_Appendix.tex,181,theory/proof,appendix derivation,assumption-scoped,\leq L_\alpha\left(
+EC_NCS_Theory_Appendix.tex,182,theory/proof,appendix derivation,assumption-scoped,"|\widehat q-q^*|\,\mathbb E\widehat s(\Phi)"
+EC_NCS_Theory_Appendix.tex,183,theory/proof,appendix derivation,assumption-scoped,+q^*\mathbb E|\widehat s(\Phi)-s^*(\Phi)|
+EC_NCS_Theory_Appendix.tex,184,theory/proof,appendix derivation,assumption-scoped,\right).
+EC_NCS_Theory_Appendix.tex,185,theory/proof,appendix derivation,assumption-scoped,\label{eq:excess_scale}
+EC_NCS_Theory_Appendix.tex,186,theory/proof,appendix derivation,assumption-scoped,\end{equation}
+EC_NCS_Theory_Appendix.tex,187,theory/proof,appendix derivation,assumption-scoped,\end{theorem}
+EC_NCS_Theory_Appendix.tex,188,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,189,theory/proof,appendix derivation,assumption-scoped,\begin{proof}
+EC_NCS_Theory_Appendix.tex,190,theory/proof,appendix derivation,assumption-scoped,The slope of Eq.~\eqref{eq:winkler_radius} with respect to $r$ is $2$ when
+EC_NCS_Theory_Appendix.tex,191,theory/proof,appendix derivation,assumption-scoped,$r>R$ and $2-2/\alpha$ when $r<R$.  Its absolute value is therefore bounded
+EC_NCS_Theory_Appendix.tex,192,theory/proof,appendix derivation,assumption-scoped,"by $L_\alpha$, proving Lipschitz continuity.  Equation~\eqref{eq:excess_radius}"
+EC_NCS_Theory_Appendix.tex,193,theory/proof,appendix derivation,assumption-scoped,"follows after expectation and oracle optimality.  Finally,"
+EC_NCS_Theory_Appendix.tex,194,theory/proof,appendix derivation,assumption-scoped,$|\widehat q\widehat s-q^*s^*|\leq
+EC_NCS_Theory_Appendix.tex,195,theory/proof,appendix derivation,assumption-scoped,|\widehat q-q^*|\widehat s+q^*|\widehat s-s^*|$.
+EC_NCS_Theory_Appendix.tex,196,theory/proof,appendix derivation,assumption-scoped,\end{proof}
+EC_NCS_Theory_Appendix.tex,197,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,198,theorem,mathematical proof in following lines,assumption-scoped,\begin{corollary}[Coverage deviation under a density bound]
+EC_NCS_Theory_Appendix.tex,199,theory/proof,appendix derivation,assumption-scoped,\label{cor:coverage_error}
+EC_NCS_Theory_Appendix.tex,200,theory/proof,appendix derivation,assumption-scoped,If the conditional density of $R$ given $\Phi$ is bounded above by $M$ between
+EC_NCS_Theory_Appendix.tex,201,theory/proof,appendix derivation,assumption-scoped,"$r^*(\Phi)$ and $\widehat r(\Phi)$, then"
+EC_NCS_Theory_Appendix.tex,202,theory/proof,appendix derivation,assumption-scoped,\begin{equation}
+EC_NCS_Theory_Appendix.tex,203,theory/proof,appendix derivation,assumption-scoped,\left|\Pr\{R\leq\widehat r(\Phi)\}-(1-\alpha)\right|
+EC_NCS_Theory_Appendix.tex,204,theory/proof,appendix derivation,assumption-scoped,"\leq M\,\mathbb E|\widehat r(\Phi)-r^*(\Phi)|."
+EC_NCS_Theory_Appendix.tex,205,theory/proof,appendix derivation,assumption-scoped,\end{equation}
+EC_NCS_Theory_Appendix.tex,206,theory/proof,appendix derivation,assumption-scoped,\end{corollary}
+EC_NCS_Theory_Appendix.tex,207,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,208,theory/proof,appendix derivation,assumption-scoped,\begin{proof}
+EC_NCS_Theory_Appendix.tex,209,theory/proof,appendix derivation,assumption-scoped,Apply the conditional mean-value bound
+EC_NCS_Theory_Appendix.tex,210,theory/proof,appendix derivation,assumption-scoped,$|F_{R\mid\Phi}(\widehat r\mid\Phi)-F_{R\mid\Phi}(r^*\mid\Phi)|
+EC_NCS_Theory_Appendix.tex,211,theory/proof,appendix derivation,assumption-scoped,\leq M|\widehat r-r^*|$ and integrate.
+EC_NCS_Theory_Appendix.tex,212,theory/proof,appendix derivation,assumption-scoped,\end{proof}
+EC_NCS_Theory_Appendix.tex,213,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,214,theory/proof,appendix derivation,assumption-scoped,These bounds motivate log-scale shrinkage and scale caps: they control
+EC_NCS_Theory_Appendix.tex,215,theory/proof,appendix derivation,assumption-scoped,$\mathbb E|\widehat s-s^*|$ when explanation strata are sparse.  They must be
+EC_NCS_Theory_Appendix.tex,216,theory/proof,appendix derivation,assumption-scoped,"applied while learning $s$ from training data, not by clipping the final"
+EC_NCS_Theory_Appendix.tex,217,theory/proof,appendix derivation,assumption-scoped,calibrated interval.
+EC_NCS_Theory_Appendix.tex,218,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,219,theory/proof,appendix derivation,assumption-scoped,\subsection{Validation-gated safe selection}
+EC_NCS_Theory_Appendix.tex,220,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,221,theory/proof,appendix derivation,assumption-scoped,"Let $m=0$ denote Standard CP and $m=1,\ldots,M-1$ denote candidate EC-NCS"
+EC_NCS_Theory_Appendix.tex,222,theory/proof,appendix derivation,assumption-scoped,"configurations.  Let $L_m(G)\in[0,B]$ be a prespecified bounded run-level"
+EC_NCS_Theory_Appendix.tex,223,theory/proof,appendix derivation,assumption-scoped,"selection loss on a validation run $G$; for example, a clipped Winkler score"
+EC_NCS_Theory_Appendix.tex,224,theory/proof,appendix derivation,assumption-scoped,"plus a bounded worst-stratum coverage penalty.  Raw, unclipped outcomes remain"
+EC_NCS_Theory_Appendix.tex,225,theory/proof,appendix derivation,assumption-scoped,the reporting metrics; clipping is used only to obtain a selection guarantee.
+EC_NCS_Theory_Appendix.tex,226,theory/proof,appendix derivation,assumption-scoped,Let $\widehat\mu_m=N^{-1}\sum_{g=1}^N L_m(G_g)$ and
+EC_NCS_Theory_Appendix.tex,227,theory/proof,appendix derivation,assumption-scoped,\begin{equation}
+EC_NCS_Theory_Appendix.tex,228,theory/proof,appendix derivation,assumption-scoped,\epsilon_N(\delta)=B\sqrt{\frac{\log(2M/\delta)}{2N}}.
+EC_NCS_Theory_Appendix.tex,229,theory/proof,appendix derivation,assumption-scoped,\end{equation}
+EC_NCS_Theory_Appendix.tex,230,theory/proof,appendix derivation,assumption-scoped,Choose the empirical minimizer $\widetilde m$ only if
+EC_NCS_Theory_Appendix.tex,231,theory/proof,appendix derivation,assumption-scoped,$\widehat\mu_0-\widehat\mu_{\widetilde m}>2\epsilon_N(\delta)$; otherwise
+EC_NCS_Theory_Appendix.tex,232,theory/proof,appendix derivation,assumption-scoped,choose $\widehat m=0$.
+EC_NCS_Theory_Appendix.tex,233,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,234,theorem,mathematical proof in following lines,assumption-scoped,\begin{theorem}[High-probability non-inferiority of safe selection]
+EC_NCS_Theory_Appendix.tex,235,theory/proof,appendix derivation,assumption-scoped,\label{thm:safe_selection}
+EC_NCS_Theory_Appendix.tex,236,theory/proof,appendix derivation,assumption-scoped,If validation runs are independent and identically distributed and are not
+EC_NCS_Theory_Appendix.tex,237,theory/proof,appendix derivation,assumption-scoped,"used to fit the candidates, then, with probability at least $1-\delta$,"
+EC_NCS_Theory_Appendix.tex,238,theory/proof,appendix derivation,assumption-scoped,\begin{equation}
+EC_NCS_Theory_Appendix.tex,239,theory/proof,appendix derivation,assumption-scoped,"\mu_{\widehat m}\leq\mu_0,"
+EC_NCS_Theory_Appendix.tex,240,theory/proof,appendix derivation,assumption-scoped,\end{equation}
+EC_NCS_Theory_Appendix.tex,241,theory/proof,appendix derivation,assumption-scoped,"where $\mu_m=\mathbb E L_m(G)$.  More generally, without the improvement gate,"
+EC_NCS_Theory_Appendix.tex,242,theory/proof,appendix derivation,assumption-scoped,the empirical minimizer satisfies
+EC_NCS_Theory_Appendix.tex,243,theory/proof,appendix derivation,assumption-scoped,$\mu_{\widetilde m}\leq\min_m\mu_m+2\epsilon_N(\delta)$.
+EC_NCS_Theory_Appendix.tex,244,theory/proof,appendix derivation,assumption-scoped,\end{theorem}
+EC_NCS_Theory_Appendix.tex,245,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,246,theory/proof,appendix derivation,assumption-scoped,\begin{proof}
+EC_NCS_Theory_Appendix.tex,247,theory/proof,appendix derivation,assumption-scoped,"Hoeffding's inequality and a union bound imply that, simultaneously for all"
+EC_NCS_Theory_Appendix.tex,248,theory/proof,appendix derivation,assumption-scoped,"$m$, $|\widehat\mu_m-\mu_m|\leq\epsilon_N(\delta)$ with probability at least"
+EC_NCS_Theory_Appendix.tex,249,theory/proof,appendix derivation,assumption-scoped,"$1-\delta$.  On this event, if a candidate passes the gate,"
+EC_NCS_Theory_Appendix.tex,250,theory/proof,appendix derivation,assumption-scoped,\begin{equation}
+EC_NCS_Theory_Appendix.tex,251,theory/proof,appendix derivation,assumption-scoped,\mu_{\widetilde m}\leq\widehat\mu_{\widetilde m}+\epsilon_N
+EC_NCS_Theory_Appendix.tex,252,theory/proof,appendix derivation,assumption-scoped,<\widehat\mu_0-\epsilon_N\leq\mu_0.
+EC_NCS_Theory_Appendix.tex,253,theory/proof,appendix derivation,assumption-scoped,\end{equation}
+EC_NCS_Theory_Appendix.tex,254,theory/proof,appendix derivation,assumption-scoped,"If no candidate passes, $\widehat m=0$ and equality holds.  The oracle"
+EC_NCS_Theory_Appendix.tex,255,theory/proof,appendix derivation,assumption-scoped,inequality follows by the same uniform-deviation argument.
+EC_NCS_Theory_Appendix.tex,256,theory/proof,appendix derivation,assumption-scoped,\end{proof}
+EC_NCS_Theory_Appendix.tex,257,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,258,theory/proof,appendix derivation,assumption-scoped,"After selection, the chosen score rule must be fixed and recalibrated on a"
+EC_NCS_Theory_Appendix.tex,259,theory/proof,appendix derivation,assumption-scoped,fresh outer calibration set.  This preserves Theorem~\ref{thm:marginal}; using
+EC_NCS_Theory_Appendix.tex,260,theory/proof,appendix derivation,assumption-scoped,the same calibration labels for selection and final calibration generally does
+EC_NCS_Theory_Appendix.tex,261,theory/proof,appendix derivation,assumption-scoped,not.
+EC_NCS_Theory_Appendix.tex,262,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,263,theory/proof,appendix derivation,assumption-scoped,\subsection{Run-level conformal guarantees}
+EC_NCS_Theory_Appendix.tex,264,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,265,theory/proof,appendix derivation,assumption-scoped,Packet measurements within a drive are temporally dependent.  Let
+EC_NCS_Theory_Appendix.tex,266,theory/proof,appendix derivation,assumption-scoped,"$G_j=(Z_{j1},\ldots,Z_{jT_j})$ denote the complete $j$th run.  We assume only"
+EC_NCS_Theory_Appendix.tex,267,theory/proof,appendix derivation,assumption-scoped,"that complete runs $G_1,\ldots,G_{K+1}$ are exchangeable; arbitrary dependence"
+EC_NCS_Theory_Appendix.tex,268,theory/proof,appendix derivation,assumption-scoped,and unequal lengths are allowed within a run.  This target is related to
+EC_NCS_Theory_Appendix.tex,269,theory/proof,appendix derivation,assumption-scoped,distribution-free inference for hierarchical and repeated-measurement
+EC_NCS_Theory_Appendix.tex,270,theory/proof,appendix derivation,assumption-scoped,"data~\cite{dunn2023hierarchical,lee2026hierarchical}."
+EC_NCS_Theory_Appendix.tex,271,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,272,theory/proof,appendix derivation,assumption-scoped,\begin{assumption}[Run exchangeability]
+EC_NCS_Theory_Appendix.tex,273,theory/proof,appendix derivation,assumption-scoped,\label{ass:run_exchangeability}
+EC_NCS_Theory_Appendix.tex,274,theory/proof,appendix derivation,assumption-scoped,"Conditional on the proper training runs, the calibration runs and the future"
+EC_NCS_Theory_Appendix.tex,275,theory/proof,appendix derivation,assumption-scoped,run are exchangeable as whole random elements.  The fitted predictor and scale
+EC_NCS_Theory_Appendix.tex,276,theory/proof,appendix derivation,assumption-scoped,do not use labels from these runs.
+EC_NCS_Theory_Appendix.tex,277,theory/proof,appendix derivation,assumption-scoped,\end{assumption}
+EC_NCS_Theory_Appendix.tex,278,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,279,theory/proof,appendix derivation,assumption-scoped,Two run-level targets are useful and should be reported separately.
+EC_NCS_Theory_Appendix.tex,280,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,281,theory/proof,appendix derivation,assumption-scoped,\paragraph{A random measurement from a new run.}
+EC_NCS_Theory_Appendix.tex,282,theory/proof,appendix derivation,assumption-scoped,"For every run, draw $J_j$ uniformly from $\{1,\ldots,T_j\}$ independently of"
+EC_NCS_Theory_Appendix.tex,283,theory/proof,appendix derivation,assumption-scoped,"the data, and define $S_j=A(Z_{jJ_j})$."
+EC_NCS_Theory_Appendix.tex,284,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,285,theorem,mathematical proof in following lines,assumption-scoped,\begin{theorem}[Random-within-run coverage]
+EC_NCS_Theory_Appendix.tex,286,theory/proof,appendix derivation,assumption-scoped,\label{thm:random_run}
+EC_NCS_Theory_Appendix.tex,287,theory/proof,appendix derivation,assumption-scoped,"Under Assumption~\ref{ass:run_exchangeability}, calibrating the order statistic"
+EC_NCS_Theory_Appendix.tex,288,theory/proof,appendix derivation,assumption-scoped,"of $S_1,\ldots,S_K$ yields"
+EC_NCS_Theory_Appendix.tex,289,theory/proof,appendix derivation,assumption-scoped,\begin{equation}
+EC_NCS_Theory_Appendix.tex,290,theory/proof,appendix derivation,assumption-scoped,"\Pr\{Y_{K+1,J_{K+1}}\in"
+EC_NCS_Theory_Appendix.tex,291,theory/proof,appendix derivation,assumption-scoped,"\widehat C_\alpha(X_{K+1,J_{K+1}})\}\geq1-\alpha."
+EC_NCS_Theory_Appendix.tex,292,theory/proof,appendix derivation,assumption-scoped,\end{equation}
+EC_NCS_Theory_Appendix.tex,293,theory/proof,appendix derivation,assumption-scoped,Thus the guarantee weights runs equally rather than weighting long traces more
+EC_NCS_Theory_Appendix.tex,294,theory/proof,appendix derivation,assumption-scoped,heavily.
+EC_NCS_Theory_Appendix.tex,295,theory/proof,appendix derivation,assumption-scoped,\end{theorem}
+EC_NCS_Theory_Appendix.tex,296,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,297,theory/proof,appendix derivation,assumption-scoped,\begin{proof}
+EC_NCS_Theory_Appendix.tex,298,theory/proof,appendix derivation,assumption-scoped,"The augmented pairs $(G_j,J_j)$ are exchangeable, so their scalar scores $S_j$"
+EC_NCS_Theory_Appendix.tex,299,theory/proof,appendix derivation,assumption-scoped,are exchangeable.  Apply the rank proof of Theorem~\ref{thm:marginal} at the
+EC_NCS_Theory_Appendix.tex,300,theory/proof,appendix derivation,assumption-scoped,run level.
+EC_NCS_Theory_Appendix.tex,301,theory/proof,appendix derivation,assumption-scoped,\end{proof}
+EC_NCS_Theory_Appendix.tex,302,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,303,theory/proof,appendix derivation,assumption-scoped,\paragraph{Simultaneous coverage of a complete future run.}
+EC_NCS_Theory_Appendix.tex,304,theory/proof,appendix derivation,assumption-scoped,Define $M_j=\max_{1\leq t\leq T_j}A(Z_{jt})$.
+EC_NCS_Theory_Appendix.tex,305,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,306,theorem,mathematical proof in following lines,assumption-scoped,\begin{theorem}[Whole-run simultaneous coverage]
+EC_NCS_Theory_Appendix.tex,307,theory/proof,appendix derivation,assumption-scoped,\label{thm:simultaneous_run}
+EC_NCS_Theory_Appendix.tex,308,theory/proof,appendix derivation,assumption-scoped,Let $\widehat q_{\rm run}$ be the
+EC_NCS_Theory_Appendix.tex,309,theory/proof,appendix derivation,assumption-scoped,$\lceil(K+1)(1-\alpha)\rceil$th order statistic of
+EC_NCS_Theory_Appendix.tex,310,theory/proof,appendix derivation,assumption-scoped,"$M_1,\ldots,M_K$.  Then"
+EC_NCS_Theory_Appendix.tex,311,theory/proof,appendix derivation,assumption-scoped,\begin{multline}
+EC_NCS_Theory_Appendix.tex,312,theory/proof,appendix derivation,assumption-scoped,"\Pr\bigl\{Y_{K+1,t}\in"
+EC_NCS_Theory_Appendix.tex,313,theory/proof,appendix derivation,assumption-scoped,"[\widehat f(X_{K+1,t})\pm"
+EC_NCS_Theory_Appendix.tex,314,theory/proof,appendix derivation,assumption-scoped,"\widehat q_{\rm run}s\{\Phi(X_{K+1,t})\}]\\"
+EC_NCS_Theory_Appendix.tex,315,theory/proof,appendix derivation,assumption-scoped,\text{for every }t\leq T_{K+1}\bigr\}\geq1-\alpha.
+EC_NCS_Theory_Appendix.tex,316,theory/proof,appendix derivation,assumption-scoped,\end{multline}
+EC_NCS_Theory_Appendix.tex,317,theory/proof,appendix derivation,assumption-scoped,\end{theorem}
+EC_NCS_Theory_Appendix.tex,318,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,319,theory/proof,appendix derivation,assumption-scoped,\begin{proof}
+EC_NCS_Theory_Appendix.tex,320,theory/proof,appendix derivation,assumption-scoped,Run exchangeability implies exchangeability of the run maxima
+EC_NCS_Theory_Appendix.tex,321,theory/proof,appendix derivation,assumption-scoped,"$M_1,\ldots,M_{K+1}$.  The order-statistic argument controls"
+EC_NCS_Theory_Appendix.tex,322,theory/proof,appendix derivation,assumption-scoped,"$M_{K+1}\leq\widehat q_{\rm run}$, which is equivalent to simultaneous"
+EC_NCS_Theory_Appendix.tex,323,theory/proof,appendix derivation,assumption-scoped,coverage of every measurement in the future run.
+EC_NCS_Theory_Appendix.tex,324,theory/proof,appendix derivation,assumption-scoped,\end{proof}
+EC_NCS_Theory_Appendix.tex,325,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,326,theory/proof,appendix derivation,assumption-scoped,The whole-run interval is necessarily conservative for long runs.  The random-
+EC_NCS_Theory_Appendix.tex,327,theory/proof,appendix derivation,assumption-scoped,measurement guarantee is the appropriate primary target when the scientific
+EC_NCS_Theory_Appendix.tex,328,theory/proof,appendix derivation,assumption-scoped,estimand is average reliability for a new drive; the maximum-score guarantee
+EC_NCS_Theory_Appendix.tex,329,theory/proof,appendix derivation,assumption-scoped,is appropriate for safety-critical simultaneous protection.
+EC_NCS_Theory_Appendix.tex,330,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,331,theory/proof,appendix derivation,assumption-scoped,\subsection{Shift-aware EC-NCS for W2S transitions}
+EC_NCS_Theory_Appendix.tex,332,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,333,theory/proof,appendix derivation,assumption-scoped,Let $P$ be the ordinary-run distribution and $Q$ the W2S target distribution.
+EC_NCS_Theory_Appendix.tex,334,theory/proof,appendix derivation,assumption-scoped,The construction follows weighted conformal prediction under covariate
+EC_NCS_Theory_Appendix.tex,335,theory/proof,appendix derivation,assumption-scoped,"shift~\cite{tibshirani2019covariate}, applied to the EC-NCS score."
+EC_NCS_Theory_Appendix.tex,336,theory/proof,appendix derivation,assumption-scoped,Assume covariate shift:
+EC_NCS_Theory_Appendix.tex,337,theory/proof,appendix derivation,assumption-scoped,\begin{equation}
+EC_NCS_Theory_Appendix.tex,338,theory/proof,appendix derivation,assumption-scoped,"Q_{Y\mid X}=P_{Y\mid X},\qquad"
+EC_NCS_Theory_Appendix.tex,339,theory/proof,appendix derivation,assumption-scoped,"w(x)=\frac{dQ_X}{dP_X}(x),"
+EC_NCS_Theory_Appendix.tex,340,theory/proof,appendix derivation,assumption-scoped,\label{eq:covariate_shift}
+EC_NCS_Theory_Appendix.tex,341,theory/proof,appendix derivation,assumption-scoped,\end{equation}
+EC_NCS_Theory_Appendix.tex,342,theory/proof,appendix derivation,assumption-scoped,with $Q_X\ll P_X$.  The predictor and explanation scale remain fixed.
+EC_NCS_Theory_Appendix.tex,343,theory/proof,appendix derivation,assumption-scoped,"For calibration points and a target covariate $x$, define"
+EC_NCS_Theory_Appendix.tex,344,theory/proof,appendix derivation,assumption-scoped,\begin{align}
+EC_NCS_Theory_Appendix.tex,345,theory/proof,appendix derivation,assumption-scoped,"p_i(x)&=\frac{w(X_i)}{\sum_{j=1}^n w(X_j)+w(x)},\\"
+EC_NCS_Theory_Appendix.tex,346,theory/proof,appendix derivation,assumption-scoped,p_{n+1}(x)&=\frac{w(x)}{\sum_{j=1}^n w(X_j)+w(x)}.
+EC_NCS_Theory_Appendix.tex,347,theory/proof,appendix derivation,assumption-scoped,\end{align}
+EC_NCS_Theory_Appendix.tex,348,theory/proof,appendix derivation,assumption-scoped,Let $\widehat q_w(x)$ be the $(1-\alpha)$ weighted quantile of
+EC_NCS_Theory_Appendix.tex,349,theory/proof,appendix derivation,assumption-scoped,\begin{equation}
+EC_NCS_Theory_Appendix.tex,350,theory/proof,appendix derivation,assumption-scoped,\sum_{i=1}^n p_i(x)\delta_{A_i}+p_{n+1}(x)\delta_{+\infty}.
+EC_NCS_Theory_Appendix.tex,351,theory/proof,appendix derivation,assumption-scoped,\label{eq:weighted_measure}
+EC_NCS_Theory_Appendix.tex,352,theory/proof,appendix derivation,assumption-scoped,\end{equation}
+EC_NCS_Theory_Appendix.tex,353,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,354,theorem,mathematical proof in following lines,assumption-scoped,\begin{theorem}[W2S validity with known density ratios]
+EC_NCS_Theory_Appendix.tex,355,theory/proof,appendix derivation,assumption-scoped,\label{thm:shift}
+EC_NCS_Theory_Appendix.tex,356,theory/proof,appendix derivation,assumption-scoped,"Under Eq.~\eqref{eq:covariate_shift}, with the exact likelihood ratio $w$, the"
+EC_NCS_Theory_Appendix.tex,357,theory/proof,appendix derivation,assumption-scoped,weighted EC-NCS interval
+EC_NCS_Theory_Appendix.tex,358,theory/proof,appendix derivation,assumption-scoped,\begin{equation}
+EC_NCS_Theory_Appendix.tex,359,theory/proof,appendix derivation,assumption-scoped,\widehat C^w_\alpha(x)=
+EC_NCS_Theory_Appendix.tex,360,theory/proof,appendix derivation,assumption-scoped,[\widehat f(x)\pm\widehat q_w(x)s\{\Phi(x)\}]
+EC_NCS_Theory_Appendix.tex,361,theory/proof,appendix derivation,assumption-scoped,\end{equation}
+EC_NCS_Theory_Appendix.tex,362,theory/proof,appendix derivation,assumption-scoped,satisfies
+EC_NCS_Theory_Appendix.tex,363,theory/proof,appendix derivation,assumption-scoped,\begin{equation}
+EC_NCS_Theory_Appendix.tex,364,theory/proof,appendix derivation,assumption-scoped,"\Pr_{(X,Y)\sim Q}\{Y\in\widehat C^w_\alpha(X)\}\geq1-\alpha."
+EC_NCS_Theory_Appendix.tex,365,theory/proof,appendix derivation,assumption-scoped,\end{equation}
+EC_NCS_Theory_Appendix.tex,366,theory/proof,appendix derivation,assumption-scoped,\end{theorem}
+EC_NCS_Theory_Appendix.tex,367,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,368,theory/proof,appendix derivation,assumption-scoped,\begin{proof}
+EC_NCS_Theory_Appendix.tex,369,theory/proof,appendix derivation,assumption-scoped,"Under covariate shift, the joint likelihood ratio is"
+EC_NCS_Theory_Appendix.tex,370,theory/proof,appendix derivation,assumption-scoped,"$dQ_{X,Y}/dP_{X,Y}=w(X)$.  Consequently, the calibration and target scores obey"
+EC_NCS_Theory_Appendix.tex,371,theory/proof,appendix derivation,assumption-scoped,weighted exchangeability.  The weighted rank argument applied to
+EC_NCS_Theory_Appendix.tex,372,theory/proof,appendix derivation,assumption-scoped,Eq.~\eqref{eq:weighted_measure} gives target-distribution coverage.  The
+EC_NCS_Theory_Appendix.tex,373,theory/proof,appendix derivation,assumption-scoped,"normalized EC-NCS score is a fixed measurable score, so the standard weighted"
+EC_NCS_Theory_Appendix.tex,374,theory/proof,appendix derivation,assumption-scoped,conformal argument applies unchanged.
+EC_NCS_Theory_Appendix.tex,375,theory/proof,appendix derivation,assumption-scoped,\end{proof}
+EC_NCS_Theory_Appendix.tex,376,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,377,theory/proof,appendix derivation,assumption-scoped,Estimated density ratios do not provide exact distribution-free validity.
+EC_NCS_Theory_Appendix.tex,378,theory/proof,appendix derivation,assumption-scoped,The following sensitivity result makes the loss explicit.
+EC_NCS_Theory_Appendix.tex,379,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,380,theorem,mathematical proof in following lines,assumption-scoped,\begin{proposition}[Coverage sensitivity to ratio error]
+EC_NCS_Theory_Appendix.tex,381,theory/proof,appendix derivation,assumption-scoped,\label{prop:ratio_error}
+EC_NCS_Theory_Appendix.tex,382,theory/proof,appendix derivation,assumption-scoped,"Let $\widetilde Q$ be the target distribution induced by a nonnegative,"
+EC_NCS_Theory_Appendix.tex,383,theory/proof,appendix derivation,assumption-scoped,normalized estimate $\widehat w$ satisfying
+EC_NCS_Theory_Appendix.tex,384,theory/proof,appendix derivation,assumption-scoped,$\mathbb E_P\widehat w=\mathbb E_Pw=1$.  If weighted conformal has coverage at
+EC_NCS_Theory_Appendix.tex,385,theory/proof,appendix derivation,assumption-scoped,least $1-\alpha$ under $\widetilde Q$ and
+EC_NCS_Theory_Appendix.tex,386,theory/proof,appendix derivation,assumption-scoped,\begin{equation}
+EC_NCS_Theory_Appendix.tex,387,theory/proof,appendix derivation,assumption-scoped,"\mathbb E_P|\widehat w(X)-w(X)|\leq\varepsilon_w,"
+EC_NCS_Theory_Appendix.tex,388,theory/proof,appendix derivation,assumption-scoped,\end{equation}
+EC_NCS_Theory_Appendix.tex,389,theory/proof,appendix derivation,assumption-scoped,then its coverage under $Q$ is at least
+EC_NCS_Theory_Appendix.tex,390,theory/proof,appendix derivation,assumption-scoped,\begin{equation}
+EC_NCS_Theory_Appendix.tex,391,theory/proof,appendix derivation,assumption-scoped,1-\alpha-\frac{\varepsilon_w}{2}.
+EC_NCS_Theory_Appendix.tex,392,theory/proof,appendix derivation,assumption-scoped,\end{equation}
+EC_NCS_Theory_Appendix.tex,393,theory/proof,appendix derivation,assumption-scoped,\end{proposition}
+EC_NCS_Theory_Appendix.tex,394,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,395,theory/proof,appendix derivation,assumption-scoped,\begin{proof}
+EC_NCS_Theory_Appendix.tex,396,theory/proof,appendix derivation,assumption-scoped,"For any coverage event $B$, its probability differs under $Q$ and"
+EC_NCS_Theory_Appendix.tex,397,theory/proof,appendix derivation,assumption-scoped,$\widetilde Q$ by at most their total-variation distance.  Under normalized
+EC_NCS_Theory_Appendix.tex,398,theory/proof,appendix derivation,assumption-scoped,"density ratios,"
+EC_NCS_Theory_Appendix.tex,399,theory/proof,appendix derivation,assumption-scoped,$\|Q-\widetilde Q\|_{\rm TV}=\frac12\mathbb E_P|w-\widehat w|
+EC_NCS_Theory_Appendix.tex,400,theory/proof,appendix derivation,assumption-scoped,\leq\varepsilon_w/2$.  Subtract this bound from the coverage under
+EC_NCS_Theory_Appendix.tex,401,theory/proof,appendix derivation,assumption-scoped,$\widetilde Q$.
+EC_NCS_Theory_Appendix.tex,402,theory/proof,appendix derivation,assumption-scoped,\end{proof}
+EC_NCS_Theory_Appendix.tex,403,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,404,theory/proof,appendix derivation,assumption-scoped,"For run-level W2S inference, $X$ in Eq.~\eqref{eq:covariate_shift} must denote"
+EC_NCS_Theory_Appendix.tex,405,theory/proof,appendix derivation,assumption-scoped,pre-outcome run descriptors and $w$ must be estimated at the run level.  A
+EC_NCS_Theory_Appendix.tex,406,theory/proof,appendix derivation,assumption-scoped,packet-level classifier would overstate the effective sample size.  Weight
+EC_NCS_Theory_Appendix.tex,407,theory/proof,appendix derivation,assumption-scoped,clipping changes the target distribution and must therefore be accompanied by
+EC_NCS_Theory_Appendix.tex,408,theory/proof,appendix derivation,assumption-scoped,"the total-variation sensitivity term, an effective-sample-size diagnostic, and"
+EC_NCS_Theory_Appendix.tex,409,theory/proof,appendix derivation,assumption-scoped,an explicit statement that the guarantee is approximate.
+EC_NCS_Theory_Appendix.tex,410,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,411,theory/proof,appendix derivation,assumption-scoped,\subsection{Claim boundaries}
+EC_NCS_Theory_Appendix.tex,412,blank,formatting,n/a,
+EC_NCS_Theory_Appendix.tex,413,theory/proof,appendix derivation,assumption-scoped,"Theorems~\ref{thm:marginal}, \ref{thm:random_run}, and"
+EC_NCS_Theory_Appendix.tex,414,theory/proof,appendix derivation,assumption-scoped,\ref{thm:simultaneous_run} are exact finite-sample rank results under their
+EC_NCS_Theory_Appendix.tex,415,theory/proof,appendix derivation,assumption-scoped,respective exchangeability assumptions.  Theorems~\ref{thm:oracle}--
+EC_NCS_Theory_Appendix.tex,416,theory/proof,appendix derivation,assumption-scoped,\ref{thm:excess} characterize population efficiency and estimation error;
+EC_NCS_Theory_Appendix.tex,417,theory/proof,appendix derivation,assumption-scoped,they do not imply arbitrary finite-sample conditional coverage.  Theorem
+EC_NCS_Theory_Appendix.tex,418,theory/proof,appendix derivation,assumption-scoped,\ref{thm:safe_selection} concerns a bounded validation risk and requires fresh
+EC_NCS_Theory_Appendix.tex,419,theory/proof,appendix derivation,assumption-scoped,outer calibration after selection.  Theorem~\ref{thm:shift} requires an exact
+EC_NCS_Theory_Appendix.tex,420,theory/proof,appendix derivation,assumption-scoped,density ratio; estimated ratios yield only the sensitivity statement in
+EC_NCS_Theory_Appendix.tex,421,theory/proof,appendix derivation,assumption-scoped,"Proposition~\ref{prop:ratio_error}.  Accordingly, empirical superiority must"
+EC_NCS_Theory_Appendix.tex,422,theory/proof,appendix derivation,assumption-scoped,still be established on untouched runs and cannot be guaranteed by theory.
+EC_NCS_Previous_Results_Supplement.tex,1,comment,author note,review,% Supplementary cross-dataset evidence and detailed diagnostics.
+EC_NCS_Previous_Results_Supplement.tex,2,comment,author note,review,% Single-split benchmark estimates remain separate from repeated-seed results.
+EC_NCS_Previous_Results_Supplement.tex,3,comment,author note,review,%
+EC_NCS_Previous_Results_Supplement.tex,4,comment,author note,review,% Optional image files expected in figures/legacy/:
+EC_NCS_Previous_Results_Supplement.tex,5,comment,author note,review,% llll.png
+EC_NCS_Previous_Results_Supplement.tex,6,comment,author note,review,% California Housing_metrics_bar.png
+EC_NCS_Previous_Results_Supplement.tex,7,comment,author note,review,% California Housing_binned_coverage.png
+EC_NCS_Previous_Results_Supplement.tex,8,comment,author note,review,% California Housing_true_vs_pred.png
+EC_NCS_Previous_Results_Supplement.tex,9,comment,author note,review,% con2.png
+EC_NCS_Previous_Results_Supplement.tex,10,comment,author note,review,% California Housing_width_violin.png
+EC_NCS_Previous_Results_Supplement.tex,11,comment,author note,review,% California Housing_phi_width_scatter.png
+EC_NCS_Previous_Results_Supplement.tex,12,comment,author note,review,% California Housing_cond_coverage.png
+EC_NCS_Previous_Results_Supplement.tex,13,comment,author note,review,% Energy Efficiency_true_vs_pred.png
+EC_NCS_Previous_Results_Supplement.tex,14,comment,author note,review,% Energy Efficiency_width_violin.png
+EC_NCS_Previous_Results_Supplement.tex,15,comment,author note,review,% Energy Efficiency_phi_width_scatter.png
+EC_NCS_Previous_Results_Supplement.tex,16,comment,author note,review,% Energy Efficiency_metrics_bar.png
+EC_NCS_Previous_Results_Supplement.tex,17,comment,author note,review,% Energy Efficiency_binned_coverage.png
+EC_NCS_Previous_Results_Supplement.tex,18,comment,author note,review,% Concrete Strength_true_vs_pred.png
+EC_NCS_Previous_Results_Supplement.tex,19,comment,author note,review,% Concrete Strength_width_violin.png
+EC_NCS_Previous_Results_Supplement.tex,20,comment,author note,review,% Concrete Strength_binned_coverage.png
+EC_NCS_Previous_Results_Supplement.tex,21,comment,author note,review,% Concrete Strength_metrics_bar.png
+EC_NCS_Previous_Results_Supplement.tex,22,comment,author note,review,% Concrete Strength_phi_width_scatter.png
+EC_NCS_Previous_Results_Supplement.tex,23,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,24,TeX,template/layout,compiled,\section{Cross-Dataset Generalization and Detailed Diagnostics}
+EC_NCS_Previous_Results_Supplement.tex,25,TeX,template/layout,compiled,\label{app:legacy_results}
+EC_NCS_Previous_Results_Supplement.tex,26,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,27,prose/method,"source code, cited source, or scoped interpretation",reviewed,This appendix broadens the empirical analysis beyond the network datasets and
+EC_NCS_Previous_Results_Supplement.tex,28,prose/method,"source code, cited source, or scoped interpretation",reviewed,examines the mechanism from four complementary perspectives: cross-domain
+EC_NCS_Previous_Results_Supplement.tex,29,prose/method,"source code, cited source, or scoped interpretation",reviewed,"generalization, explanation--width coupling, matched-residual behavior, and"
+EC_NCS_Previous_Results_Supplement.tex,30,prose/method,"source code, cited source, or scoped interpretation",reviewed,"computational cost.  The California Housing, Energy Efficiency, and Concrete"
+EC_NCS_Previous_Results_Supplement.tex,31,prose/method,"source code, cited source, or scoped interpretation",reviewed,Compressive Strength estimates use a fixed $60/20/20$
+EC_NCS_Previous_Results_Supplement.tex,32,prose/method,"source code, cited source, or scoped interpretation",reviewed,train/calibration/test split with a Random Forest predictor.  They are
+EC_NCS_Previous_Results_Supplement.tex,33,prose/method,"source code, cited source, or scoped interpretation",reviewed,descriptive dataset-level estimates rather than repeated-seed statistical
+EC_NCS_Previous_Results_Supplement.tex,34,prose/method,"source code, cited source, or scoped interpretation",reviewed,comparisons.  The controlled study and the repeated-seed WUE/NTNU and CICV5G
+EC_NCS_Previous_Results_Supplement.tex,35,prose/method,"source code, cited source, or scoped interpretation",reviewed,analyses provide the uncertainty estimates and hypothesis tests.  Reading the
+EC_NCS_Previous_Results_Supplement.tex,36,prose/method,"source code, cited source, or scoped interpretation",reviewed,two groups of experiments together distinguishes a reproducible mechanism from
+EC_NCS_Previous_Results_Supplement.tex,37,prose/method,"source code, cited source, or scoped interpretation",reviewed,a dataset-specific numerical advantage.
+EC_NCS_Previous_Results_Supplement.tex,38,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,39,TeX,template/layout,compiled,\begin{figure*}[htbp]
+EC_NCS_Previous_Results_Supplement.tex,40,TeX,template/layout,compiled,\centering
+EC_NCS_Previous_Results_Supplement.tex,41,TeX,template/layout,compiled,\begin{tikzpicture}[
+EC_NCS_Previous_Results_Supplement.tex,42,prose/method,"source code, cited source, or scoped interpretation",reviewed,"node distance=6mm and 7mm,"
+EC_NCS_Previous_Results_Supplement.tex,43,prose/method,"source code, cited source, or scoped interpretation",reviewed,"ebox/.style={draw,rounded corners,align=center,text width=.18\textwidth,"
+EC_NCS_Previous_Results_Supplement.tex,44,prose/method,"source code, cited source, or scoped interpretation",reviewed,"minimum height=12mm,font=\small},"
+EC_NCS_Previous_Results_Supplement.tex,45,prose/method,"source code, cited source, or scoped interpretation",reviewed,"arrow/.style={-{Latex[length=2mm]},thick}]"
+EC_NCS_Previous_Results_Supplement.tex,46,TeX,template/layout,compiled,"\node[ebox,fill=green!9] (dgp) {Controlled DGP\\mechanism identified\\width and Winkler gains};"
+EC_NCS_Previous_Results_Supplement.tex,47,TeX,template/layout,compiled,"\node[ebox,fill=blue!7,right=of dgp] (bench) {Regression benchmarks\\cross-domain geometry\\dataset-dependent coverage};"
+EC_NCS_Previous_Results_Supplement.tex,48,TeX,template/layout,compiled,"\node[ebox,fill=cyan!8,right=of bench] (sites) {WUE/NTNU\\group-disjoint stability\\OOF normalization strongest};"
+EC_NCS_Previous_Results_Supplement.tex,49,TeX,template/layout,compiled,"\node[ebox,fill=orange!10,right=of sites] (mobile) {CICV5G\\physical weak-signal groups\\ungated scale inflation};"
+EC_NCS_Previous_Results_Supplement.tex,50,TeX,template/layout,compiled,"\draw[arrow] (dgp)--node[above,font=\scriptsize]{generalize}(bench);"
+EC_NCS_Previous_Results_Supplement.tex,51,TeX,template/layout,compiled,"\draw[arrow] (bench)--node[above,font=\scriptsize]{stress}(sites);"
+EC_NCS_Previous_Results_Supplement.tex,52,TeX,template/layout,compiled,"\draw[arrow] (sites)--node[above,font=\scriptsize]{mobilize}(mobile);"
+EC_NCS_Previous_Results_Supplement.tex,53,TeX,template/layout,compiled,"\node[draw,dashed,rounded corners,below=8mm of $(bench)!0.5!(sites)$,"
+EC_NCS_Previous_Results_Supplement.tex,54,prose/method,"source code, cited source, or scoped interpretation",reviewed,"text width=.58\textwidth,align=center,font=\small,fill=gray!6] (synthesis)"
+EC_NCS_Previous_Results_Supplement.tex,55,prose/method,"source code, cited source, or scoped interpretation",reviewed,{Synthesis: explanation conditioning is useful when explanation strata track
+EC_NCS_Previous_Results_Supplement.tex,56,prose/method,"source code, cited source, or scoped interpretation",reviewed,"residual scale; otherwise nested selection, shrinkage, and a constant-scale"
+EC_NCS_Previous_Results_Supplement.tex,57,prose/method,"source code, cited source, or scoped interpretation",reviewed,fallback are necessary.  Marginal validity and empirical efficiency remain
+EC_NCS_Previous_Results_Supplement.tex,58,prose/method,"source code, cited source, or scoped interpretation",reviewed,separate claims.};
+EC_NCS_Previous_Results_Supplement.tex,59,TeX,template/layout,compiled,\draw[arrow] (dgp)--(synthesis);
+EC_NCS_Previous_Results_Supplement.tex,60,TeX,template/layout,compiled,\draw[arrow] (bench)--(synthesis);
+EC_NCS_Previous_Results_Supplement.tex,61,TeX,template/layout,compiled,\draw[arrow] (sites)--(synthesis);
+EC_NCS_Previous_Results_Supplement.tex,62,TeX,template/layout,compiled,\draw[arrow] (mobile)--(synthesis);
+EC_NCS_Previous_Results_Supplement.tex,63,TeX,template/layout,compiled,\end{tikzpicture}
+EC_NCS_Previous_Results_Supplement.tex,64,TeX,template/layout,compiled,\caption{Evidence map across experimental settings.  The datasets are not
+EC_NCS_Previous_Results_Supplement.tex,65,prose/method,"source code, cited source, or scoped interpretation",reviewed,treated as interchangeable replications: each tests a different link between
+EC_NCS_Previous_Results_Supplement.tex,66,prose/method,"source code, cited source, or scoped interpretation",reviewed,"explanation information, residual heterogeneity, interval efficiency, and"
+EC_NCS_Previous_Results_Supplement.tex,67,prose/method,"source code, cited source, or scoped interpretation",reviewed,distribution shift.}
+EC_NCS_Previous_Results_Supplement.tex,68,TeX,template/layout,compiled,\label{fig:evidence_map}
+EC_NCS_Previous_Results_Supplement.tex,69,TeX,template/layout,compiled,\end{figure*}
+EC_NCS_Previous_Results_Supplement.tex,70,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,71,prose/method,"source code, cited source, or scoped interpretation",reviewed,The benchmark experiments use SHAP attribution strength
+EC_NCS_Previous_Results_Supplement.tex,72,TeX,template/layout,compiled,\begin{equation}
+EC_NCS_Previous_Results_Supplement.tex,73,TeX,template/layout,compiled,\phi(x)=\sum_{j=1}^{d}|\psi_j(x)|
+EC_NCS_Previous_Results_Supplement.tex,74,TeX,template/layout,compiled,\end{equation}
+EC_NCS_Previous_Results_Supplement.tex,75,prose/method,"source code, cited source, or scoped interpretation",reviewed,"and compared Standard CP, a duplicate ``Naive CP'' implementation, Local CP,"
+EC_NCS_Previous_Results_Supplement.tex,76,prose/method,"source code, cited source, or scoped interpretation",reviewed,"CQR, EC-NCS Weighted, and EC-NCS Stratified.  The nominal marginal coverage"
+EC_NCS_Previous_Results_Supplement.tex,77,prose/method,"source code, cited source, or scoped interpretation",reviewed,target was $0.90$.  Width--explanation correlation is reported as a mechanism
+EC_NCS_Previous_Results_Supplement.tex,78,prose/method,"source code, cited source, or scoped interpretation",reviewed,"diagnostic; it is not evidence of improved coverage, efficiency, causality, or"
+EC_NCS_Previous_Results_Supplement.tex,79,prose/method,"source code, cited source, or scoped interpretation",reviewed,network reliability by itself.
+EC_NCS_Previous_Results_Supplement.tex,80,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,81,TeX,template/layout,compiled,\subsection{Packet-level 5G interval allocation}
+EC_NCS_Previous_Results_Supplement.tex,82,TeX,template/layout,compiled,\label{app:legacy_5g}
+EC_NCS_Previous_Results_Supplement.tex,83,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,84,prose/method,"source code, cited source, or scoped interpretation",reviewed,Table~\ref{tab:legacy_5g} reports a packet-level 5G split that complements the
+EC_NCS_Previous_Results_Supplement.tex,85,prose/method,"source code, cited source, or scoped interpretation",reviewed,ten-seed WUE/NTNU analysis.  The two evaluations address different questions:
+EC_NCS_Previous_Results_Supplement.tex,86,prose/method,"source code, cited source, or scoped interpretation",reviewed,"the fixed split exposes interval geometry at observation level, whereas the"
+EC_NCS_Previous_Results_Supplement.tex,87,prose/method,"source code, cited source, or scoped interpretation",reviewed,group-disjoint protocol estimates stability across scenario partitions and
+EC_NCS_Previous_Results_Supplement.tex,88,prose/method,"source code, cited source, or scoped interpretation",reviewed,"sites.  Because they draw on the same measurement family, they are treated as"
+EC_NCS_Previous_Results_Supplement.tex,89,prose/method,"source code, cited source, or scoped interpretation",reviewed,two protocols on related data rather than independent replications.
+EC_NCS_Previous_Results_Supplement.tex,90,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,91,TeX,template/layout,compiled,\begin{table}[htbp]
+EC_NCS_Previous_Results_Supplement.tex,92,TeX,template/layout,compiled,\centering
+EC_NCS_Previous_Results_Supplement.tex,93,TeX,template/layout,compiled,\caption{Packet-level 5G delay results at nominal coverage 0.90.}
+EC_NCS_Previous_Results_Supplement.tex,94,TeX,template/layout,compiled,\label{tab:legacy_5g}
+EC_NCS_Previous_Results_Supplement.tex,95,TeX,template/layout,compiled,\begin{adjustbox}{width=\linewidth}
+EC_NCS_Previous_Results_Supplement.tex,96,TeX,template/layout,compiled,\begin{tabular}{lrrrr}
+EC_NCS_Previous_Results_Supplement.tex,97,TeX,template/layout,compiled,\toprule
+EC_NCS_Previous_Results_Supplement.tex,98,prose/method,"source code, cited source, or scoped interpretation",reviewed,"Method & Coverage & Mean width & Width variance & Corr. $(\phi,\text{width})$\\"
+EC_NCS_Previous_Results_Supplement.tex,99,TeX,template/layout,compiled,\midrule
+EC_NCS_Previous_Results_Supplement.tex,100,result claim,CICV5G result CSVs,verified,Standard CP          & 0.898 & 12.95 & 0.00 &  0.00\\
+EC_NCS_Previous_Results_Supplement.tex,101,prose/method,"source code, cited source, or scoped interpretation",reviewed,EC-NCS Weighted      & 0.897 & 13.53 & 3.80 &  1.00\\
+EC_NCS_Previous_Results_Supplement.tex,102,prose/method,"source code, cited source, or scoped interpretation",reviewed,EC-NCS Stratified    & 0.900 & 12.19 & 2.82 & -0.31\\
+EC_NCS_Previous_Results_Supplement.tex,103,TeX,template/layout,compiled,\bottomrule
+EC_NCS_Previous_Results_Supplement.tex,104,TeX,template/layout,compiled,\end{tabular}
+EC_NCS_Previous_Results_Supplement.tex,105,TeX,template/layout,compiled,\end{adjustbox}
+EC_NCS_Previous_Results_Supplement.tex,106,TeX,template/layout,compiled,\end{table}
+EC_NCS_Previous_Results_Supplement.tex,107,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,108,prose/method,"source code, cited source, or scoped interpretation",reviewed,"In this split, EC-NCS Stratified has the smallest mean width, 12.19, compared"
+EC_NCS_Previous_Results_Supplement.tex,109,prose/method,"source code, cited source, or scoped interpretation",reviewed,"with 12.95 for Standard CP and 13.53 for EC-NCS Weighted, while all coverages"
+EC_NCS_Previous_Results_Supplement.tex,110,prose/method,"source code, cited source, or scoped interpretation",reviewed,"lie between 0.897 and 0.900.  Thus, the stratified construction reallocates"
+EC_NCS_Previous_Results_Supplement.tex,111,prose/method,"source code, cited source, or scoped interpretation",reviewed,width without a visible marginal-coverage penalty in this partition.  The
+EC_NCS_Previous_Results_Supplement.tex,112,prose/method,"source code, cited source, or scoped interpretation",reviewed,perfect positive correlation of the weighted method is largely structural:
+EC_NCS_Previous_Results_Supplement.tex,113,prose/method,"source code, cited source, or scoped interpretation",reviewed,its radius is defined as a monotone function of explanation strength.  It
+EC_NCS_Previous_Results_Supplement.tex,114,prose/method,"source code, cited source, or scoped interpretation",reviewed,"therefore demonstrates control over interval geometry, not predictive"
+EC_NCS_Previous_Results_Supplement.tex,115,prose/method,"source code, cited source, or scoped interpretation",reviewed,"superiority.  In the ten-seed WUE/NTNU experiment, EC-NCS Stratified remains"
+EC_NCS_Previous_Results_Supplement.tex,116,prose/method,"source code, cited source, or scoped interpretation",reviewed,near 0.90 coverage but OOF Normalized CP is narrower on average.  The combined
+EC_NCS_Previous_Results_Supplement.tex,117,prose/method,"source code, cited source, or scoped interpretation",reviewed,"evidence shows that explanation conditioning can redistribute width, while its"
+EC_NCS_Previous_Results_Supplement.tex,118,prose/method,"source code, cited source, or scoped interpretation",reviewed,aggregate efficiency depends on whether the explanation partition tracks
+EC_NCS_Previous_Results_Supplement.tex,119,prose/method,"source code, cited source, or scoped interpretation",reviewed,residual heterogeneity consistently across held-out scenario groups.
+EC_NCS_Previous_Results_Supplement.tex,120,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,121,TeX,template/layout,compiled,\begin{figure}[htbp]
+EC_NCS_Previous_Results_Supplement.tex,122,TeX,template/layout,compiled,\centering
+EC_NCS_Previous_Results_Supplement.tex,123,TeX,template/layout,compiled,\IfFileExists{figures/legacy/llll.png}{%
+EC_NCS_Previous_Results_Supplement.tex,124,TeX,template/layout,compiled,\includegraphics[width=.90\linewidth]{figures/legacy/llll.png}%
+EC_NCS_Previous_Results_Supplement.tex,125,prose/method,"source code, cited source, or scoped interpretation",reviewed,}{%
+EC_NCS_Previous_Results_Supplement.tex,126,TeX,template/layout,compiled,\fbox{\parbox[c][35mm][c]{.88\linewidth}{\centering
+EC_NCS_Previous_Results_Supplement.tex,127,prose/method,"source code, cited source, or scoped interpretation",reviewed,Figure file unavailable: \texttt{llll.png}.}}%
+EC_NCS_Previous_Results_Supplement.tex,128,TeX,template/layout,compiled,}
+EC_NCS_Previous_Results_Supplement.tex,129,TeX,template/layout,compiled,\caption{Interval-width versus explanation-strength diagnostic on the
+EC_NCS_Previous_Results_Supplement.tex,130,prose/method,"source code, cited source, or scoped interpretation",reviewed,5G data.  The figure is exploratory and does not establish semantic network
+EC_NCS_Previous_Results_Supplement.tex,131,prose/method,"source code, cited source, or scoped interpretation",reviewed,regimes.}
+EC_NCS_Previous_Results_Supplement.tex,132,TeX,template/layout,compiled,\label{fig:legacy_5g_phi}
+EC_NCS_Previous_Results_Supplement.tex,133,TeX,template/layout,compiled,\end{figure}
+EC_NCS_Previous_Results_Supplement.tex,134,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,135,TeX,template/layout,compiled,\subsection{Standard regression benchmarks}
+EC_NCS_Previous_Results_Supplement.tex,136,TeX,template/layout,compiled,\label{app:legacy_benchmarks}
+EC_NCS_Previous_Results_Supplement.tex,137,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,138,prose/method,"source code, cited source, or scoped interpretation",reviewed,"The generalization study uses California Housing, Energy Efficiency,"
+EC_NCS_Previous_Results_Supplement.tex,139,prose/method,"source code, cited source, or scoped interpretation",reviewed,and Concrete Compressive Strength. Table~\ref{tab:legacy_benchmarks}
+EC_NCS_Previous_Results_Supplement.tex,140,prose/method,"source code, cited source, or scoped interpretation",reviewed,reports all dataset--method combinations. Standard CP and Naive CP are numerically
+EC_NCS_Previous_Results_Supplement.tex,141,prose/method,"source code, cited source, or scoped interpretation",reviewed,identical and should be understood as one baseline rather than two independent
+EC_NCS_Previous_Results_Supplement.tex,142,prose/method,"source code, cited source, or scoped interpretation",reviewed,methods.
+EC_NCS_Previous_Results_Supplement.tex,143,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,144,TeX,template/layout,compiled,\begin{table*}[htbp]
+EC_NCS_Previous_Results_Supplement.tex,145,TeX,template/layout,compiled,\centering
+EC_NCS_Previous_Results_Supplement.tex,146,TeX,template/layout,compiled,\caption{Cross-domain benchmark results. Corr. denotes the reported
+EC_NCS_Previous_Results_Supplement.tex,147,prose/method,"source code, cited source, or scoped interpretation",reviewed,correlation between explanation strength and interval width.}
+EC_NCS_Previous_Results_Supplement.tex,148,TeX,template/layout,compiled,\label{tab:legacy_benchmarks}
+EC_NCS_Previous_Results_Supplement.tex,149,TeX,template/layout,compiled,\begin{adjustbox}{width=.96\textwidth}
+EC_NCS_Previous_Results_Supplement.tex,150,TeX,template/layout,compiled,\begin{tabular}{llrrrr}
+EC_NCS_Previous_Results_Supplement.tex,151,TeX,template/layout,compiled,\toprule
+EC_NCS_Previous_Results_Supplement.tex,152,prose/method,"source code, cited source, or scoped interpretation",reviewed,Dataset & Method & Coverage & Mean width & Width variance & Corr.\\
+EC_NCS_Previous_Results_Supplement.tex,153,TeX,template/layout,compiled,\midrule
+EC_NCS_Previous_Results_Supplement.tex,154,TeX,template/layout,compiled,\multirow{6}{*}{California Housing}
+EC_NCS_Previous_Results_Supplement.tex,155,prose/method,"source code, cited source, or scoped interpretation",reviewed,& Standard CP       & 0.903 &  1.64 & 0.000 & -0.19\\
+EC_NCS_Previous_Results_Supplement.tex,156,prose/method,"source code, cited source, or scoped interpretation",reviewed,& Naive CP          & 0.903 &  1.64 & 0.000 & -0.19\\
+EC_NCS_Previous_Results_Supplement.tex,157,prose/method,"source code, cited source, or scoped interpretation",reviewed,& Local CP          & 0.901 &  1.89 & 0.025 &  0.44\\
+EC_NCS_Previous_Results_Supplement.tex,158,result claim,CICV5G result CSVs,verified,& EC-NCS Weighted   & 0.902 &  1.70 & 0.000 & -0.51\\
+EC_NCS_Previous_Results_Supplement.tex,159,prose/method,"source code, cited source, or scoped interpretation",reviewed,& EC-NCS Stratified & 0.904 &  1.64 & 0.000 & -0.42\\
+EC_NCS_Previous_Results_Supplement.tex,160,result claim,CICV5G result CSVs,verified,& CQR               & 0.898 &  1.81 & 0.000 &  0.07\\
+EC_NCS_Previous_Results_Supplement.tex,161,TeX,template/layout,compiled,\midrule
+EC_NCS_Previous_Results_Supplement.tex,162,TeX,template/layout,compiled,\multirow{6}{*}{Energy Efficiency}
+EC_NCS_Previous_Results_Supplement.tex,163,prose/method,"source code, cited source, or scoped interpretation",reviewed,& Standard CP       & 0.955 &  3.07 & 0.000 & -0.06\\
+EC_NCS_Previous_Results_Supplement.tex,164,prose/method,"source code, cited source, or scoped interpretation",reviewed,& Naive CP          & 0.955 &  3.07 & 0.000 & -0.06\\
+EC_NCS_Previous_Results_Supplement.tex,165,prose/method,"source code, cited source, or scoped interpretation",reviewed,& Local CP          & 0.929 &  2.86 & 0.005 &  0.11\\
+EC_NCS_Previous_Results_Supplement.tex,166,prose/method,"source code, cited source, or scoped interpretation",reviewed,& EC-NCS Weighted   & 0.948 &  3.04 & 0.002 & -0.10\\
+EC_NCS_Previous_Results_Supplement.tex,167,prose/method,"source code, cited source, or scoped interpretation",reviewed,& EC-NCS Stratified & 0.929 &  2.80 & 0.039 &  0.50\\
+EC_NCS_Previous_Results_Supplement.tex,168,prose/method,"source code, cited source, or scoped interpretation",reviewed,& CQR               & 0.935 & 14.61 & 2.280 &  0.23\\
+EC_NCS_Previous_Results_Supplement.tex,169,TeX,template/layout,compiled,\midrule
+EC_NCS_Previous_Results_Supplement.tex,170,TeX,template/layout,compiled,\multirow{6}{*}{Concrete Strength}
+EC_NCS_Previous_Results_Supplement.tex,171,prose/method,"source code, cited source, or scoped interpretation",reviewed,& Standard CP       & 0.816 & 15.27 & 0.000 &  0.21\\
+EC_NCS_Previous_Results_Supplement.tex,172,prose/method,"source code, cited source, or scoped interpretation",reviewed,& Naive CP          & 0.816 & 15.27 & 0.000 &  0.21\\
+EC_NCS_Previous_Results_Supplement.tex,173,prose/method,"source code, cited source, or scoped interpretation",reviewed,& Local CP          & 0.830 & 17.28 & 1.290 &  0.70\\
+EC_NCS_Previous_Results_Supplement.tex,174,prose/method,"source code, cited source, or scoped interpretation",reviewed,& EC-NCS Weighted   & 0.820 & 15.51 & 0.080 & -0.71\\
+EC_NCS_Previous_Results_Supplement.tex,175,prose/method,"source code, cited source, or scoped interpretation",reviewed,& EC-NCS Stratified & 0.850 & 16.39 & 0.330 & -0.92\\
+EC_NCS_Previous_Results_Supplement.tex,176,prose/method,"source code, cited source, or scoped interpretation",reviewed,& CQR               & 0.864 & 25.98 & 0.690 &  0.47\\
+EC_NCS_Previous_Results_Supplement.tex,177,TeX,template/layout,compiled,\bottomrule
+EC_NCS_Previous_Results_Supplement.tex,178,TeX,template/layout,compiled,\end{tabular}
+EC_NCS_Previous_Results_Supplement.tex,179,TeX,template/layout,compiled,\end{adjustbox}
+EC_NCS_Previous_Results_Supplement.tex,180,TeX,template/layout,compiled,\end{table*}
+EC_NCS_Previous_Results_Supplement.tex,181,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,182,TeX,template/layout,compiled,\paragraph{California Housing.}
+EC_NCS_Previous_Results_Supplement.tex,183,prose/method,"source code, cited source, or scoped interpretation",reviewed,All methods are close to the 0.90 marginal target in the reported split.
+EC_NCS_Previous_Results_Supplement.tex,184,prose/method,"source code, cited source, or scoped interpretation",reviewed,"EC-NCS Stratified matches the Standard-CP mean width, whereas the weighted"
+EC_NCS_Previous_Results_Supplement.tex,185,prose/method,"source code, cited source, or scoped interpretation",reviewed,variant is slightly wider.  The main observable effect is a change in the
+EC_NCS_Previous_Results_Supplement.tex,186,prose/method,"source code, cited source, or scoped interpretation",reviewed,association between $\phi$ and interval width.  The table does not establish
+EC_NCS_Previous_Results_Supplement.tex,187,prose/method,"source code, cited source, or scoped interpretation",reviewed,an efficiency gain over Standard CP.
+EC_NCS_Previous_Results_Supplement.tex,188,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,189,TeX,template/layout,compiled,\paragraph{Energy Efficiency.}
+EC_NCS_Previous_Results_Supplement.tex,190,prose/method,"source code, cited source, or scoped interpretation",reviewed,All methods overcover in this split.  EC-NCS Stratified reports the smallest
+EC_NCS_Previous_Results_Supplement.tex,191,prose/method,"source code, cited source, or scoped interpretation",reviewed,"mean width, 2.80, with coverage 0.929.  The CQR implementation is much wider"
+EC_NCS_Previous_Results_Supplement.tex,192,prose/method,"source code, cited source, or scoped interpretation",reviewed,"than the other methods.  Without repeated splits, this comparison cannot"
+EC_NCS_Previous_Results_Supplement.tex,193,prose/method,"source code, cited source, or scoped interpretation",reviewed,distinguish a stable method effect from split or tuning variability.
+EC_NCS_Previous_Results_Supplement.tex,194,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,195,TeX,template/layout,compiled,\paragraph{Concrete Strength.}
+EC_NCS_Previous_Results_Supplement.tex,196,prose/method,"source code, cited source, or scoped interpretation",reviewed,Every method undercovers relative to 0.90.  EC-NCS Stratified improves the
+EC_NCS_Previous_Results_Supplement.tex,197,prose/method,"source code, cited source, or scoped interpretation",reviewed,reported coverage from 0.816 to 0.850 but increases width from 15.27 to 16.39;
+EC_NCS_Previous_Results_Supplement.tex,198,prose/method,"source code, cited source, or scoped interpretation",reviewed,"CQR has the highest coverage, 0.864, and the greatest width, 25.98.  Therefore"
+EC_NCS_Previous_Results_Supplement.tex,199,prose/method,"source code, cited source, or scoped interpretation",reviewed,the data do not support a dataset-wide statement that every method preserves
+EC_NCS_Previous_Results_Supplement.tex,200,prose/method,"source code, cited source, or scoped interpretation",reviewed,the 0.90 target.
+EC_NCS_Previous_Results_Supplement.tex,201,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,202,TeX,template/layout,compiled,\subsection{Quantitative comparison across experimental settings}
+EC_NCS_Previous_Results_Supplement.tex,203,TeX,template/layout,compiled,\label{app:cross_protocol_comparison}
+EC_NCS_Previous_Results_Supplement.tex,204,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,205,prose/method,"source code, cited source, or scoped interpretation",reviewed,Table~\ref{tab:cross_protocol_comparison} places the most informative
+EC_NCS_Previous_Results_Supplement.tex,206,prose/method,"source code, cited source, or scoped interpretation",reviewed,contrasts on a common relative scale.  These percentages are descriptive and
+EC_NCS_Previous_Results_Supplement.tex,207,prose/method,"source code, cited source, or scoped interpretation",reviewed,"are not pooled statistically because targets, units, split structures, and"
+EC_NCS_Previous_Results_Supplement.tex,208,prose/method,"source code, cited source, or scoped interpretation",reviewed,effective sample sizes differ across datasets.
+EC_NCS_Previous_Results_Supplement.tex,209,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,210,TeX,template/layout,compiled,\begin{table*}[htbp]
+EC_NCS_Previous_Results_Supplement.tex,211,TeX,template/layout,compiled,\centering
+EC_NCS_Previous_Results_Supplement.tex,212,TeX,template/layout,compiled,\caption{Cross-setting contrasts relative to the stated comparator.  Coverage
+EC_NCS_Previous_Results_Supplement.tex,213,prose/method,"source code, cited source, or scoped interpretation",reviewed,changes are percentage points (pp); width and Winkler changes are relative
+EC_NCS_Previous_Results_Supplement.tex,214,prose/method,"source code, cited source, or scoped interpretation",reviewed,percentages.}
+EC_NCS_Previous_Results_Supplement.tex,215,TeX,template/layout,compiled,\label{tab:cross_protocol_comparison}
+EC_NCS_Previous_Results_Supplement.tex,216,TeX,template/layout,compiled,\begin{adjustbox}{width=.98\textwidth}
+EC_NCS_Previous_Results_Supplement.tex,217,TeX,template/layout,compiled,\begin{tabular}{llllrrp{.28\textwidth}}
+EC_NCS_Previous_Results_Supplement.tex,218,TeX,template/layout,compiled,\toprule
+EC_NCS_Previous_Results_Supplement.tex,219,prose/method,"source code, cited source, or scoped interpretation",reviewed,Setting & Candidate & Comparator & Metric & Candidate & Change & Interpretation\\
+EC_NCS_Previous_Results_Supplement.tex,220,TeX,template/layout,compiled,\midrule
+EC_NCS_Previous_Results_Supplement.tex,221,prose/method,"source code, cited source, or scoped interpretation",reviewed,Controlled DGP & EC-NCS Stratified & Standard CP & Mean width & 3.150 & $-2.2\%$ & Informative explanation strata improve efficiency; the paired Holm-adjusted test is significant.\\
+EC_NCS_Previous_Results_Supplement.tex,222,prose/method,"source code, cited source, or scoped interpretation",reviewed,"Controlled DGP & EC-NCS Stratified & Standard CP & Winkler & 3.998 & $-6.9\%$ & The improvement concerns interval quality, not point prediction.\\"
+EC_NCS_Previous_Results_Supplement.tex,223,prose/method,"source code, cited source, or scoped interpretation",reviewed,California & EC-NCS Stratified & Standard CP & Mean width & 1.64 & $0.0\%$ & Geometry changes without an aggregate width gain.\\
+EC_NCS_Previous_Results_Supplement.tex,224,prose/method,"source code, cited source, or scoped interpretation",reviewed,Energy & EC-NCS Stratified & Standard CP & Mean width & 2.80 & $-8.8\%$ & Narrower intervals accompany a 2.6-pp reduction from conservative coverage; repeated splits are needed for inference.\\
+EC_NCS_Previous_Results_Supplement.tex,225,prose/method,"source code, cited source, or scoped interpretation",reviewed,Concrete & EC-NCS Stratified & Standard CP & Coverage & 0.850 & $+3.4$ pp & Coverage improves but remains below 0.90 and width increases by 7.3\%.\\
+EC_NCS_Previous_Results_Supplement.tex,226,prose/method,"source code, cited source, or scoped interpretation",reviewed,NTNU OWD & OOF Normalized CP & EC-NCS Stratified & Mean width & 13.635 & $-6.4\%$ & A direct residual-scale baseline is more efficient on average.\\
+EC_NCS_Previous_Results_Supplement.tex,227,prose/method,"source code, cited source, or scoped interpretation",reviewed,WUE OWD & OOF Normalized CP & EC-NCS Stratified & Mean width & 13.548 & $-7.2\%$ & The same ordering occurs at the second controlled site.\\
+EC_NCS_Previous_Results_Supplement.tex,228,result claim,CICV5G result CSVs,verified,CICV5G & EC-NCS Stratified & Standard CP & Mean width & 927.2 & $+1233.4\%$ & Ungated explanation strata react strongly to difficult runs but are not practically efficient.\\
+EC_NCS_Previous_Results_Supplement.tex,229,prose/method,"source code, cited source, or scoped interpretation",reviewed,CICV5G & CQR & EC-NCS Stratified & Winkler & 1632.1 & $-60.6\%$ & Direct conditional-quantile modeling dominates the ungated explanation scale in aggregate scoring.\\
+EC_NCS_Previous_Results_Supplement.tex,230,TeX,template/layout,compiled,\bottomrule
+EC_NCS_Previous_Results_Supplement.tex,231,TeX,template/layout,compiled,\end{tabular}
+EC_NCS_Previous_Results_Supplement.tex,232,TeX,template/layout,compiled,\end{adjustbox}
+EC_NCS_Previous_Results_Supplement.tex,233,TeX,template/layout,compiled,\end{table*}
+EC_NCS_Previous_Results_Supplement.tex,234,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,235,prose/method,"source code, cited source, or scoped interpretation",reviewed,"Three patterns follow.  First, the controlled mechanism and Energy Efficiency"
+EC_NCS_Previous_Results_Supplement.tex,236,prose/method,"source code, cited source, or scoped interpretation",reviewed,show the circumstance described by the oracle theory: a conditioning variable
+EC_NCS_Previous_Results_Supplement.tex,237,prose/method,"source code, cited source, or scoped interpretation",reviewed,"that tracks residual scale can reduce width or interval score.  Second,"
+EC_NCS_Previous_Results_Supplement.tex,238,prose/method,"source code, cited source, or scoped interpretation",reviewed,California Housing and WUE/NTNU show that explanation-dependent geometry need
+EC_NCS_Previous_Results_Supplement.tex,239,prose/method,"source code, cited source, or scoped interpretation",reviewed,not improve aggregate efficiency; a normalized residual baseline may capture
+EC_NCS_Previous_Results_Supplement.tex,240,prose/method,"source code, cited source, or scoped interpretation",reviewed,"heteroscedasticity more directly.  Third, CICV5G demonstrates the risk of"
+EC_NCS_Previous_Results_Supplement.tex,241,prose/method,"source code, cited source, or scoped interpretation",reviewed,unregularized stratification under long-tailed mobile delay.  The same
+EC_NCS_Previous_Results_Supplement.tex,242,prose/method,"source code, cited source, or scoped interpretation",reviewed,adaptivity that raises weak-RSRP coverage can produce extreme global width.
+EC_NCS_Previous_Results_Supplement.tex,243,prose/method,"source code, cited source, or scoped interpretation",reviewed,"This pattern motivates run-balanced estimation, shrinkage, caps, and a"
+EC_NCS_Previous_Results_Supplement.tex,244,prose/method,"source code, cited source, or scoped interpretation",reviewed,validation gate rather than an unconditional claim that more
+EC_NCS_Previous_Results_Supplement.tex,245,prose/method,"source code, cited source, or scoped interpretation",reviewed,explanation-sensitive intervals are better.
+EC_NCS_Previous_Results_Supplement.tex,246,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,247,TeX,template/layout,compiled,\subsection{California Housing interval geometry}
+EC_NCS_Previous_Results_Supplement.tex,248,TeX,template/layout,compiled,\label{app:legacy_california}
+EC_NCS_Previous_Results_Supplement.tex,249,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,250,prose/method,"source code, cited source, or scoped interpretation",reviewed,"The California Housing analysis includes aggregate metrics, explanation-bin"
+EC_NCS_Previous_Results_Supplement.tex,251,prose/method,"source code, cited source, or scoped interpretation",reviewed,"coverage, true-versus-predicted intervals, a width distribution, and a"
+EC_NCS_Previous_Results_Supplement.tex,252,prose/method,"source code, cited source, or scoped interpretation",reviewed,width--explanation scatter plot.  The plots should be interpreted as
+EC_NCS_Previous_Results_Supplement.tex,253,prose/method,"source code, cited source, or scoped interpretation",reviewed,"single-split diagnostics.  In particular, explanation-bin coverage is"
+EC_NCS_Previous_Results_Supplement.tex,254,prose/method,"source code, cited source, or scoped interpretation",reviewed,"empirical conditional coverage, not a finite-sample group-conditional"
+EC_NCS_Previous_Results_Supplement.tex,255,prose/method,"source code, cited source, or scoped interpretation",reviewed,guarantee.
+EC_NCS_Previous_Results_Supplement.tex,256,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,257,TeX,template/layout,compiled,\begin{figure*}[htbp]
+EC_NCS_Previous_Results_Supplement.tex,258,TeX,template/layout,compiled,\centering
+EC_NCS_Previous_Results_Supplement.tex,259,TeX,template/layout,compiled,\begin{minipage}{.48\textwidth}\centering
+EC_NCS_Previous_Results_Supplement.tex,260,TeX,template/layout,compiled,\IfFileExists{figures/legacy/California Housing_metrics_bar.png}{
+EC_NCS_Previous_Results_Supplement.tex,261,TeX,template/layout,compiled,\includegraphics[width=\linewidth]{figures/legacy/California Housing_metrics_bar.png}}{
+EC_NCS_Previous_Results_Supplement.tex,262,TeX,template/layout,compiled,\fbox{\parbox[c][36mm][c]{.94\linewidth}{\centering Missing figure file:\\
+EC_NCS_Previous_Results_Supplement.tex,263,TeX,template/layout,compiled,\texttt{California Housing\_metrics\_bar.png}}}}
+EC_NCS_Previous_Results_Supplement.tex,264,TeX,template/layout,compiled,\end{minipage}\hfill
+EC_NCS_Previous_Results_Supplement.tex,265,TeX,template/layout,compiled,\begin{minipage}{.48\textwidth}\centering
+EC_NCS_Previous_Results_Supplement.tex,266,TeX,template/layout,compiled,\IfFileExists{figures/legacy/California Housing_binned_coverage.png}{
+EC_NCS_Previous_Results_Supplement.tex,267,TeX,template/layout,compiled,\includegraphics[width=\linewidth]{figures/legacy/California Housing_binned_coverage.png}}{
+EC_NCS_Previous_Results_Supplement.tex,268,TeX,template/layout,compiled,\fbox{\parbox[c][36mm][c]{.94\linewidth}{\centering Missing figure file:\\
+EC_NCS_Previous_Results_Supplement.tex,269,TeX,template/layout,compiled,\texttt{California Housing\_binned\_coverage.png}}}}
+EC_NCS_Previous_Results_Supplement.tex,270,TeX,template/layout,compiled,\end{minipage}
+EC_NCS_Previous_Results_Supplement.tex,271,TeX,template/layout,compiled,\caption{California Housing aggregate metrics (left) and empirical
+EC_NCS_Previous_Results_Supplement.tex,272,prose/method,"source code, cited source, or scoped interpretation",reviewed,coverage across explanation bins (right).}
+EC_NCS_Previous_Results_Supplement.tex,273,TeX,template/layout,compiled,\label{fig:legacy_cal_metrics_bins}
+EC_NCS_Previous_Results_Supplement.tex,274,TeX,template/layout,compiled,\end{figure*}
+EC_NCS_Previous_Results_Supplement.tex,275,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,276,TeX,template/layout,compiled,\begin{figure*}[htbp]
+EC_NCS_Previous_Results_Supplement.tex,277,TeX,template/layout,compiled,\centering
+EC_NCS_Previous_Results_Supplement.tex,278,TeX,template/layout,compiled,\begin{minipage}{.48\textwidth}\centering
+EC_NCS_Previous_Results_Supplement.tex,279,TeX,template/layout,compiled,\includegraphics[width=\linewidth]{figures/legacy/California Housing_phi_width_scatter.png}
+EC_NCS_Previous_Results_Supplement.tex,280,TeX,template/layout,compiled,\end{minipage}\hfill
+EC_NCS_Previous_Results_Supplement.tex,281,TeX,template/layout,compiled,\begin{minipage}{.48\textwidth}\centering
+EC_NCS_Previous_Results_Supplement.tex,282,TeX,template/layout,compiled,\includegraphics[width=\linewidth]{figures/legacy/California Housing_cond_coverage_binned.png}
+EC_NCS_Previous_Results_Supplement.tex,283,TeX,template/layout,compiled,\end{minipage}
+EC_NCS_Previous_Results_Supplement.tex,284,TeX,template/layout,compiled,\caption{Interval-width versus explanation-strength panels (left)
+EC_NCS_Previous_Results_Supplement.tex,285,prose/method,"source code, cited source, or scoped interpretation",reviewed,and a second rendering of empirical explanation-bin coverage (right).  These
+EC_NCS_Previous_Results_Supplement.tex,286,prose/method,"source code, cited source, or scoped interpretation",reviewed,plots describe the fitted construction on one split and do not constitute
+EC_NCS_Previous_Results_Supplement.tex,287,prose/method,"source code, cited source, or scoped interpretation",reviewed,conditional-coverage guarantees.}
+EC_NCS_Previous_Results_Supplement.tex,288,TeX,template/layout,compiled,\label{fig:legacy_cal_phi_conditional}
+EC_NCS_Previous_Results_Supplement.tex,289,TeX,template/layout,compiled,\end{figure*}
+EC_NCS_Previous_Results_Supplement.tex,290,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,291,TeX,template/layout,compiled,\subsection{Matched-residual analysis}
+EC_NCS_Previous_Results_Supplement.tex,292,TeX,template/layout,compiled,\label{app:legacy_matched}
+EC_NCS_Previous_Results_Supplement.tex,293,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,294,prose/method,"source code, cited source, or scoped interpretation",reviewed,The matched-residual visualization was intended to show two observations with
+EC_NCS_Previous_Results_Supplement.tex,295,prose/method,"source code, cited source, or scoped interpretation",reviewed,similar residual magnitude but different explanation profiles and interval
+EC_NCS_Previous_Results_Supplement.tex,296,prose/method,"source code, cited source, or scoped interpretation",reviewed,widths.  It demonstrates that the implemented rule can use explanation
+EC_NCS_Previous_Results_Supplement.tex,297,prose/method,"source code, cited source, or scoped interpretation",reviewed,information beyond the residual used for calibration.  It does not prove that
+EC_NCS_Previous_Results_Supplement.tex,298,prose/method,"source code, cited source, or scoped interpretation",reviewed,"the wider observation is operationally riskier, nor does it identify a causal"
+EC_NCS_Previous_Results_Supplement.tex,299,prose/method,"source code, cited source, or scoped interpretation",reviewed,effect of any network feature.
+EC_NCS_Previous_Results_Supplement.tex,300,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,301,TeX,template/layout,compiled,\begin{figure*}[htbp]
+EC_NCS_Previous_Results_Supplement.tex,302,TeX,template/layout,compiled,\centering
+EC_NCS_Previous_Results_Supplement.tex,303,TeX,template/layout,compiled,\begin{minipage}{.48\textwidth}\centering
+EC_NCS_Previous_Results_Supplement.tex,304,TeX,template/layout,compiled,\IfFileExists{figures/legacy/California Housing_true_vs_pred.png}{
+EC_NCS_Previous_Results_Supplement.tex,305,TeX,template/layout,compiled,\includegraphics[width=\linewidth]{figures/legacy/California Housing_true_vs_pred.png}}{
+EC_NCS_Previous_Results_Supplement.tex,306,TeX,template/layout,compiled,\fbox{\parbox[c][36mm][c]{.94\linewidth}{\centering Missing figure file:\\
+EC_NCS_Previous_Results_Supplement.tex,307,TeX,template/layout,compiled,\texttt{California Housing\_true\_vs\_pred.png}}}}
+EC_NCS_Previous_Results_Supplement.tex,308,TeX,template/layout,compiled,\end{minipage}\hfill
+EC_NCS_Previous_Results_Supplement.tex,309,TeX,template/layout,compiled,\begin{minipage}{.48\textwidth}\centering
+EC_NCS_Previous_Results_Supplement.tex,310,TeX,template/layout,compiled,\IfFileExists{figures/legacy/con2.png}{
+EC_NCS_Previous_Results_Supplement.tex,311,TeX,template/layout,compiled,\includegraphics[width=\linewidth]{figures/legacy/con2.png}}{
+EC_NCS_Previous_Results_Supplement.tex,312,TeX,template/layout,compiled,\fbox{\parbox[c][36mm][c]{.94\linewidth}{\centering Missing figure file:\\
+EC_NCS_Previous_Results_Supplement.tex,313,TeX,template/layout,compiled,\texttt{con2.png}}}}
+EC_NCS_Previous_Results_Supplement.tex,314,TeX,template/layout,compiled,\end{minipage}
+EC_NCS_Previous_Results_Supplement.tex,315,TeX,template/layout,compiled,\caption{True-versus-predicted visualization (left) and
+EC_NCS_Previous_Results_Supplement.tex,316,prose/method,"source code, cited source, or scoped interpretation",reviewed,matched-residual diagnostic (right).}
+EC_NCS_Previous_Results_Supplement.tex,317,TeX,template/layout,compiled,\label{fig:legacy_matched}
+EC_NCS_Previous_Results_Supplement.tex,318,TeX,template/layout,compiled,\end{figure*}
+EC_NCS_Previous_Results_Supplement.tex,319,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,320,TeX,template/layout,compiled,\subsection{Explanation-degradation diagnostics}
+EC_NCS_Previous_Results_Supplement.tex,321,TeX,template/layout,compiled,\label{app:legacy_degradation}
+EC_NCS_Previous_Results_Supplement.tex,322,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,323,prose/method,"source code, cited source, or scoped interpretation",reviewed,Table~\ref{tab:legacy_degradation} reports a perturbation experiment in which
+EC_NCS_Previous_Results_Supplement.tex,324,prose/method,"source code, cited source, or scoped interpretation",reviewed,width and coverage remain fixed while explanation--width coupling declines as
+EC_NCS_Previous_Results_Supplement.tex,325,prose/method,"source code, cited source, or scoped interpretation",reviewed,the explanation values are corrupted.  The result supports the narrow claim
+EC_NCS_Previous_Results_Supplement.tex,326,prose/method,"source code, cited source, or scoped interpretation",reviewed,that the measured correlation depends on explanation ordering.  The
+EC_NCS_Previous_Results_Supplement.tex,327,prose/method,"source code, cited source, or scoped interpretation",reviewed,repeated-seed stratified degradation analysis in the main experiments asks a
+EC_NCS_Previous_Results_Supplement.tex,328,prose/method,"source code, cited source, or scoped interpretation",reviewed,stronger question: whether corrupting the conditioning variable progressively
+EC_NCS_Previous_Results_Supplement.tex,329,prose/method,"source code, cited source, or scoped interpretation",reviewed,removes adaptive allocation and returns the normalized-score construction to a
+EC_NCS_Previous_Results_Supplement.tex,330,prose/method,"source code, cited source, or scoped interpretation",reviewed,constant-scale interval.
+EC_NCS_Previous_Results_Supplement.tex,331,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,332,TeX,template/layout,compiled,\begin{table}[htbp]
+EC_NCS_Previous_Results_Supplement.tex,333,TeX,template/layout,compiled,\centering
+EC_NCS_Previous_Results_Supplement.tex,334,TeX,template/layout,compiled,\caption{Explanation perturbation results on California Housing.}
+EC_NCS_Previous_Results_Supplement.tex,335,TeX,template/layout,compiled,\label{tab:legacy_degradation}
+EC_NCS_Previous_Results_Supplement.tex,336,TeX,template/layout,compiled,\begin{tabular}{lrrr}
+EC_NCS_Previous_Results_Supplement.tex,337,TeX,template/layout,compiled,\toprule
+EC_NCS_Previous_Results_Supplement.tex,338,prose/method,"source code, cited source, or scoped interpretation",reviewed,Explanation variant & Coverage & Mean width & Corr.\\
+EC_NCS_Previous_Results_Supplement.tex,339,TeX,template/layout,compiled,\midrule
+EC_NCS_Previous_Results_Supplement.tex,340,result claim,CICV5G result CSVs,verified,Uncorrupted $\phi(x)$ & 0.902 & 1.70 & -0.51\\
+EC_NCS_Previous_Results_Supplement.tex,341,result claim,CICV5G result CSVs,verified,Gaussian noise     & 0.902 & 1.70 & -0.28\\
+EC_NCS_Previous_Results_Supplement.tex,342,result claim,CICV5G result CSVs,verified,Permutation        & 0.902 & 1.70 & -0.02\\
+EC_NCS_Previous_Results_Supplement.tex,343,result claim,CICV5G result CSVs,verified,Constant           & 0.902 & 1.70 &  0.00\\
+EC_NCS_Previous_Results_Supplement.tex,344,TeX,template/layout,compiled,\bottomrule
+EC_NCS_Previous_Results_Supplement.tex,345,TeX,template/layout,compiled,\end{tabular}
+EC_NCS_Previous_Results_Supplement.tex,346,TeX,template/layout,compiled,\end{table}
+EC_NCS_Previous_Results_Supplement.tex,347,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,348,prose/method,"source code, cited source, or scoped interpretation",reviewed,This table isolates correlation decay but does \emph{not} establish numerical
+EC_NCS_Previous_Results_Supplement.tex,349,prose/method,"source code, cited source, or scoped interpretation",reviewed,"reversion to the Standard-CP interval, whose mean width is 1.64 rather than"
+EC_NCS_Previous_Results_Supplement.tex,350,prose/method,"source code, cited source, or scoped interpretation",reviewed,1.70. Exact reversion instead follows algebraically for the normalized-score
+EC_NCS_Previous_Results_Supplement.tex,351,prose/method,"source code, cited source, or scoped interpretation",reviewed,method when its scale is constant and is evaluated separately through the
+EC_NCS_Previous_Results_Supplement.tex,352,prose/method,"source code, cited source, or scoped interpretation",reviewed,stratified degradation protocol.
+EC_NCS_Previous_Results_Supplement.tex,353,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,354,TeX,template/layout,compiled,\subsection{Computational measurements}
+EC_NCS_Previous_Results_Supplement.tex,355,TeX,template/layout,compiled,\label{app:legacy_runtime}
+EC_NCS_Previous_Results_Supplement.tex,356,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,357,TeX,template/layout,compiled,\begin{table}[htbp]
+EC_NCS_Previous_Results_Supplement.tex,358,TeX,template/layout,compiled,\centering
+EC_NCS_Previous_Results_Supplement.tex,359,TeX,template/layout,compiled,\caption{Conformal-step test-time measurements. SHAP generation was not
+EC_NCS_Previous_Results_Supplement.tex,360,prose/method,"source code, cited source, or scoped interpretation",reviewed,"included, so these values are not end-to-end latency.}"
+EC_NCS_Previous_Results_Supplement.tex,361,TeX,template/layout,compiled,\label{tab:legacy_runtime}
+EC_NCS_Previous_Results_Supplement.tex,362,TeX,template/layout,compiled,\begin{tabular}{lrr}
+EC_NCS_Previous_Results_Supplement.tex,363,TeX,template/layout,compiled,\toprule
+EC_NCS_Previous_Results_Supplement.tex,364,prose/method,"source code, cited source, or scoped interpretation",reviewed,Method & Time (s) & Peak memory (MB)\\
+EC_NCS_Previous_Results_Supplement.tex,365,TeX,template/layout,compiled,\midrule
+EC_NCS_Previous_Results_Supplement.tex,366,prose/method,"source code, cited source, or scoped interpretation",reviewed,Standard CP       & 0.000 & 0.02\\
+EC_NCS_Previous_Results_Supplement.tex,367,prose/method,"source code, cited source, or scoped interpretation",reviewed,Naive CP          & 0.000 & 0.02\\
+EC_NCS_Previous_Results_Supplement.tex,368,prose/method,"source code, cited source, or scoped interpretation",reviewed,EC-NCS Weighted   & 0.001 & 0.06\\
+EC_NCS_Previous_Results_Supplement.tex,369,prose/method,"source code, cited source, or scoped interpretation",reviewed,EC-NCS Stratified & 0.017 & 0.05\\
+EC_NCS_Previous_Results_Supplement.tex,370,prose/method,"source code, cited source, or scoped interpretation",reviewed,Local CP          & 0.001 & 0.16\\
+EC_NCS_Previous_Results_Supplement.tex,371,prose/method,"source code, cited source, or scoped interpretation",reviewed,CQR               & 4.810 & 0.79\\
+EC_NCS_Previous_Results_Supplement.tex,372,TeX,template/layout,compiled,\bottomrule
+EC_NCS_Previous_Results_Supplement.tex,373,TeX,template/layout,compiled,\end{tabular}
+EC_NCS_Previous_Results_Supplement.tex,374,TeX,template/layout,compiled,\end{table}
+EC_NCS_Previous_Results_Supplement.tex,375,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,376,prose/method,"source code, cited source, or scoped interpretation",reviewed,These measurements characterize only the post-explanation conformal step.
+EC_NCS_Previous_Results_Supplement.tex,377,prose/method,"source code, cited source, or scoped interpretation",reviewed,They cannot support a claim of negligible real-time overhead.  The revised
+EC_NCS_Previous_Results_Supplement.tex,378,prose/method,"source code, cited source, or scoped interpretation",reviewed,main-paper latency experiment includes explanation computation and reports
+EC_NCS_Previous_Results_Supplement.tex,379,prose/method,"source code, cited source, or scoped interpretation",reviewed,hardware- and implementation-specific end-to-end measurements.
+EC_NCS_Previous_Results_Supplement.tex,380,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,381,TeX,template/layout,compiled,\subsection{Synthesis across datasets and protocols}
+EC_NCS_Previous_Results_Supplement.tex,382,TeX,template/layout,compiled,\label{app:legacy_reconciliation}
+EC_NCS_Previous_Results_Supplement.tex,383,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,384,prose/method,"source code, cited source, or scoped interpretation",reviewed,Table~\ref{tab:legacy_reconciliation} synthesizes what can be concluded when
+EC_NCS_Previous_Results_Supplement.tex,385,prose/method,"source code, cited source, or scoped interpretation",reviewed,"the controlled mechanism study, three regression benchmarks, WUE/NTNU, and"
+EC_NCS_Previous_Results_Supplement.tex,386,prose/method,"source code, cited source, or scoped interpretation",reviewed,CICV5G are considered jointly.  The comparison separates properties that
+EC_NCS_Previous_Results_Supplement.tex,387,prose/method,"source code, cited source, or scoped interpretation",reviewed,follow from the construction from empirical effects that vary across datasets.
+EC_NCS_Previous_Results_Supplement.tex,388,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,389,TeX,template/layout,compiled,\begin{table*}[htbp]
+EC_NCS_Previous_Results_Supplement.tex,390,TeX,template/layout,compiled,\centering
+EC_NCS_Previous_Results_Supplement.tex,391,TeX,template/layout,compiled,\caption{Cross-protocol synthesis of EC-NCS evidence.}
+EC_NCS_Previous_Results_Supplement.tex,392,TeX,template/layout,compiled,\label{tab:legacy_reconciliation}
+EC_NCS_Previous_Results_Supplement.tex,393,TeX,template/layout,compiled,\begin{adjustbox}{width=.98\textwidth}
+EC_NCS_Previous_Results_Supplement.tex,394,TeX,template/layout,compiled,\begin{tabular}{p{.28\textwidth}p{.13\textwidth}p{.51\textwidth}}
+EC_NCS_Previous_Results_Supplement.tex,395,TeX,template/layout,compiled,\toprule
+EC_NCS_Previous_Results_Supplement.tex,396,prose/method,"source code, cited source, or scoped interpretation",reviewed,Question & Evidence status & Cross-dataset conclusion\\
+EC_NCS_Previous_Results_Supplement.tex,397,TeX,template/layout,compiled,\midrule
+EC_NCS_Previous_Results_Supplement.tex,398,prose/method,"source code, cited source, or scoped interpretation",reviewed,"Does EC-NCS retain conformal validity? & Theoretical, assumption-scoped & A positive explanation scale fixed without calibration/test labels retains marginal split-conformal validity under exchangeability.\\"
+EC_NCS_Previous_Results_Supplement.tex,399,prose/method,"source code, cited source, or scoped interpretation",reviewed,Does EC-NCS create explanation-dependent interval geometry? & Consistent across diagnostics & Stratified and scaled variants reallocate interval width as a function of their explanation summary; correlation alone is not a reliability metric
+EC_NCS_Previous_Results_Supplement.tex,400,prose/method,"source code, cited source, or scoped interpretation",reviewed,"Is EC-NCS uniformly more efficient? & Dataset dependent & Controlled data show Holm-corrected width and Winkler gains, California and Energy show favorable point estimates for at least one EC-NCS variant, WUE/NTNU favor OOF Normalized CP in"
+EC_NCS_Previous_Results_Supplement.tex,401,prose/method,"source code, cited source, or scoped interpretation",reviewed,"Do explanation strata have physical network meaning? & Partially identified & WUE/NTNU traffic-index bins are diagnostics pending an expert-reviewed mapping; CICV5G RSRP, network-mode, and environment groups have physical labels but their c"
+EC_NCS_Previous_Results_Supplement.tex,402,prose/method,"source code, cited source, or scoped interpretation",reviewed,"Is nominal coverage achieved everywhere? & No & California and Energy are close to or above target, whereas every reported method undercovers on Concrete Strength and W2S shift produces substantial failure.\\"
+EC_NCS_Previous_Results_Supplement.tex,403,prose/method,"source code, cited source, or scoped interpretation",reviewed,"Does corruption establish fallback behavior? & Mechanism dependent & Correlation decays under perturbation; exact Standard-CP reversion requires a constant normalized scale, which is the fallback used by the nested construction.\\"
+EC_NCS_Previous_Results_Supplement.tex,404,prose/method,"source code, cited source, or scoped interpretation",reviewed,"Is the method computationally negligible? & Hardware and implementation dependent & Conformal-only timing is small, but end-to-end cost includes explanation generation, scale selection, and conformalization and must be reported componentwis"
+EC_NCS_Previous_Results_Supplement.tex,405,prose/method,"source code, cited source, or scoped interpretation",reviewed,Does EC-NCS improve point prediction? & Not applicable & EC-NCS changes prediction intervals and decision diagnostics; it does not alter the fitted point prediction.\\
+EC_NCS_Previous_Results_Supplement.tex,406,prose/method,"source code, cited source, or scoped interpretation",reviewed,Do cross-site and W2S tests carry standard coverage guarantees? & No under the evaluated protocol & They are distribution-shift stress tests unless the stated weighted-shift or run-level assumptions are established.\\
+EC_NCS_Previous_Results_Supplement.tex,407,TeX,template/layout,compiled,\bottomrule
+EC_NCS_Previous_Results_Supplement.tex,408,TeX,template/layout,compiled,\end{tabular}
+EC_NCS_Previous_Results_Supplement.tex,409,TeX,template/layout,compiled,\end{adjustbox}
+EC_NCS_Previous_Results_Supplement.tex,410,TeX,template/layout,compiled,\end{table*}
+EC_NCS_Previous_Results_Supplement.tex,411,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,412,TeX,template/layout,compiled,\subsection{Evidence hierarchy}
+EC_NCS_Previous_Results_Supplement.tex,413,blank,formatting,n/a,
+EC_NCS_Previous_Results_Supplement.tex,414,prose/method,"source code, cited source, or scoped interpretation",reviewed,The analysis uses the following evidence hierarchy:
+EC_NCS_Previous_Results_Supplement.tex,415,TeX,template/layout,compiled,\begin{enumerate}
+EC_NCS_Previous_Results_Supplement.tex,416,TeX,template/layout,compiled,\item repeated-seed or complete-run confirmatory tests with locked hypotheses;
+EC_NCS_Previous_Results_Supplement.tex,417,TeX,template/layout,compiled,\item repeated-seed within-site empirical estimates and confidence intervals;
+EC_NCS_Previous_Results_Supplement.tex,418,TeX,template/layout,compiled,\item controlled mechanism evidence;
+EC_NCS_Previous_Results_Supplement.tex,419,TeX,template/layout,compiled,\item cross-site and W2S stress diagnostics; and
+EC_NCS_Previous_Results_Supplement.tex,420,TeX,template/layout,compiled,\item fixed-split cross-domain benchmark diagnostics.
+EC_NCS_Previous_Results_Supplement.tex,421,TeX,template/layout,compiled,\end{enumerate}
+EC_NCS_Previous_Results_Supplement.tex,422,prose/method,"source code, cited source, or scoped interpretation",reviewed,This hierarchy prevents a favorable point estimate from overriding a more
+EC_NCS_Previous_Results_Supplement.tex,423,prose/method,"source code, cited source, or scoped interpretation",reviewed,rigorous neutral or negative repeated-split result.  It also avoids the reverse
+EC_NCS_Previous_Results_Supplement.tex,424,prose/method,"source code, cited source, or scoped interpretation",reviewed,"error: a difficult shifted dataset does not invalidate the marginal theorem,"
+EC_NCS_Previous_Results_Supplement.tex,425,prose/method,"source code, cited source, or scoped interpretation",reviewed,but it identifies where the theorem's exchangeability assumptions and the
+EC_NCS_Previous_Results_Supplement.tex,426,prose/method,"source code, cited source, or scoped interpretation",reviewed,scale estimator cease to describe the deployment distribution.
+references.bib,1,reference,bibliography/DOI,verify metadata,"@book{vovk2005,author={Vovk, Vladimir and Gammerman, Alexander and Shafer, Glenn},title={Algorithmic Learning in a Random World},publisher={Springer},year={2005},doi={10.1007/b106715}}"
+references.bib,2,reference,bibliography/DOI,verify metadata,"@article{lei2018distribution,author={Lei, Jing and G'Sell, Max and Rinaldo, Alessandro and Tibshirani, Ryan J. and Wasserman, Larry},title={Distribution-Free Predictive Inference for Regression},journal={Journal of the American Statistical "
+references.bib,3,reference,bibliography/DOI,verify metadata,"@inproceedings{romano2019cqr,author={Romano, Yaniv and Patterson, Evan and Cand\`es, Emmanuel J.},title={Conformalized Quantile Regression},booktitle={Advances in Neural Information Processing Systems},volume={32},year={2019}}"
+references.bib,4,reference,bibliography/DOI,verify metadata,"@incollection{papadopoulos2008,author={Papadopoulos, Harris},title={Inductive Conformal Prediction: Theory and Application to Neural Networks},booktitle={Tools in Artificial Intelligence},publisher={IntechOpen},year={2008},doi={10.5772/6078"
+references.bib,5,reference,bibliography/DOI,verify metadata,"@article{barber2021limits,author={Barber, Rina Foygel and Cand\`es, Emmanuel J. and Ramdas, Aaditya and Tibshirani, Ryan J.},title={The Limits of Distribution-Free Conditional Predictive Inference},journal={Information and Inference},volume"
+references.bib,6,reference,bibliography/DOI,verify metadata,"@inproceedings{lundberg2017,author={Lundberg, Scott M. and Lee, Su-In},title={A Unified Approach to Interpreting Model Predictions},booktitle={Advances in Neural Information Processing Systems},volume={30},year={2017}}"
+references.bib,7,reference,bibliography/DOI,verify metadata,"@inproceedings{gorishniy2021,author={Gorishniy, Yury and Rubachev, Ivan and Khrulkov, Valentin and Babenko, Artem},title={Revisiting Deep Learning Models for Tabular Data},booktitle={Advances in Neural Information Processing Systems},volume"
+references.bib,8,reference,bibliography/DOI,verify metadata,"@inproceedings{tibshirani2019covariate,author={Tibshirani, Ryan J. and Barber, Rina Foygel and Cand\`es, Emmanuel J. and Ramdas, Aaditya},title={Conformal Prediction Under Covariate Shift},booktitle={Advances in Neural Information Processin"
+references.bib,9,reference,bibliography/DOI,verify metadata,"@article{dunn2023hierarchical,author={Dunn, Robin and Wasserman, Larry and Ramdas, Aaditya},title={Distribution-Free Prediction Sets for Two-Layer Hierarchical Models},journal={Journal of the American Statistical Association},volume={118},n"
+references.bib,10,reference,bibliography/DOI,verify metadata,"@article{lee2026hierarchical,author={Lee, Yonghoon and Barber, Rina Foygel and Willett, Rebecca},title={Distribution-Free Inference with Hierarchical Data},journal={Journal of the ACM},year={2026},doi={10.1145/3786352}}"
+references.bib,11,reference,bibliography/DOI,verify metadata,"@article{hegazy2025selection,author={Hegazy, Mahmoud and Aolaritei, Liviu and Jordan, Michael I. and Dieuleveut, Aymeric},title={Valid Selection among Conformal Sets},journal={arXiv preprint arXiv:2506.20173},year={2025}}"
+references.bib,12,reference,bibliography/DOI,verify metadata,"@misc{wuentnu,author={{WINGS Lab}},title={Datasets from Parameterizing 5G New Radio: A Comparative Measurement Study on Throughput and Delay},year={2024},publisher={Zenodo},doi={10.5281/zenodo.13754300}}"
+references.bib,13,reference,bibliography/DOI,verify metadata,"@article{cicv5gpaper,author={Zhang, Xinrui and Xiong, Lu and Zhang, Peizhi and Feng, Haojie and Huang, Junpeng and Wang, Xiurong and Tian, Mengjie and Li, Zhuoren and Yin, Dongxiao},title={5G Communication Delay Dataset for Cloud-Based Vehi"
+references.bib,14,reference,bibliography/DOI,verify metadata,"@misc{cicv5gdata,author={Zhang, Xinrui and others},title={5G Communication Delay Dataset for Cloud-Based Vehicle Planning and Control (v1.0.0)},publisher={Zenodo},year={2025},doi={10.5281/zenodo.17475688}}"

@@ -1,0 +1,5 @@
+Protocol,Model,Reference,Method,Metric,MeanPairedDifference,WilcoxonP,Seeds,HolmAdjustedP
+reserved frequency confirmation,MLP,Standard CP,Validation-gated EC-NCS,CoverageError,-0.0056307631900221365,0.09289194088370532,20,0.09289194088370532
+reserved frequency confirmation,MLP,Standard CP,Validation-gated EC-NCS,Winkler,-0.5532773626423427,0.046399461870904636,20,0.09279892374180927
+reserved frequency confirmation,Random Forest,Standard CP,Validation-gated EC-NCS,CoverageError,-0.025402443541195897,0.026183648097068732,20,0.0785509442912062
+reserved frequency confirmation,Random Forest,Standard CP,Validation-gated EC-NCS,Winkler,-6.148312948774486,0.00043777719457466354,20,0.0017511087782986542
